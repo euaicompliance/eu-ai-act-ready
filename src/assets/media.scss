@@ -427,7 +427,7 @@
         color: $color-black;
 
         &::before {
-            content: "AI-Generated Image: ";
+            content: var(--euaiactready-print-prefix, "AI-Generated Image: ");
             font-weight: $font-weight-bold;
         }
     }

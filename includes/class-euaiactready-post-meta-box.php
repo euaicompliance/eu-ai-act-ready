@@ -84,7 +84,7 @@ class EUAIACTREADY_Post_Meta_Box {
 			'none'               => __( 'No AI used', 'eu-ai-act-ready' ),
 			'assisted'           => __( 'AI-assisted content', 'eu-ai-act-ready' ),
 			'generated'          => __( 'AI-generated content', 'eu-ai-act-ready' ),
-			'generated_reviewed' => __( 'AI-generated, human reviewed (exempt from labeling under Article 50(4))', 'eu-ai-act-ready' ),
+			'generated_reviewed' => __( 'AI-generated, human reviewed', 'eu-ai-act-ready' ),
 		);
 	}
 

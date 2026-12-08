@@ -209,7 +209,7 @@ $euaiactready_tab_definitions = array(
 				<p><?php esc_html_e( 'To display transparency notices, you must manually mark your content as AI-generated:', 'eu-ai-act-ready' ); ?></p>
 				<ol>
 					<li><strong><?php esc_html_e( 'Edit Content:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Open the content item you want to label in the WordPress editor.', 'eu-ai-act-ready' ); ?></li>
-					<li><strong><?php esc_html_e( 'Mark as AI:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Look for the "EU AI Act Ready" box in the sidebar (or use Quick Edit) and check "Mark as AI-Generated".', 'eu-ai-act-ready' ); ?></li>
+					<li><strong><?php esc_html_e( 'Mark as AI:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'In the "AI Content Disclosure" box in the sidebar (or the "AI Content" field in Quick Edit), choose any level except "No AI used".', 'eu-ai-act-ready' ); ?></li>
 					<li><strong><?php esc_html_e( 'Frontend Display:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'The transparency notice/badge will now appear on that specific content item.', 'eu-ai-act-ready' ); ?></li>
 				</ol>
 
@@ -393,7 +393,7 @@ $euaiactready_tab_definitions = array(
 				<ol>
 					<li><strong><?php esc_html_e( 'Upload or Scan:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Upload new images (auto-scanned) or use the Dashboard scan for existing detection.', 'eu-ai-act-ready' ); ?></li>
 					<li><strong><?php esc_html_e( 'Review Detection:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Check the "AI" column in the Media Library for confidence scores or status.', 'eu-ai-act-ready' ); ?></li>
-					<li><strong><?php esc_html_e( 'Manual Control:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Use the "AI Meta Box" when editing an image to manually mark/unmark if detection is incorrect.', 'eu-ai-act-ready' ); ?></li>
+					<li><strong><?php esc_html_e( 'Manual Control:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Use the "AI Generation Info" box when editing an image to manually mark/unmark if detection is incorrect.', 'eu-ai-act-ready' ); ?></li>
 					<li><strong><?php esc_html_e( 'Frontend Display:', 'eu-ai-act-ready' ); ?></strong> <?php esc_html_e( 'Labels will appear on images identified or manually marked as AI-generated, based on your settings below.', 'eu-ai-act-ready' ); ?></li>
 				</ol>
 

@@ -3,15 +3,14 @@
  * Plugin Name: EU AI Act Ready
  * Plugin URI: https://eu-ai-act-ready.com/
  * Description: Disclose AI-generated content, media, and chatbots with transparent visitor notices, supporting transparency under Article 50 of the EU AI Act.
- * Version: 2.2.5
+ * Version: 2.2.6
  * Author: EU AI Act Ready
  * Author URI: https://eu-ai-act-ready.com/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Tested up to: 7.1
- * Stable tag: 2.2.5
+ * Stable tag: 2.2.6
  * Text Domain: eu-ai-act-ready
  * Domain Path: /languages
  *
@@ -25,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
 
 // Define plugin constants.
 define( 'EUAIACTREADY_PLUGIN_SLUG', 'eu-ai-act-ready' );
-define( 'EUAIACTREADY_VERSION', '2.2.5' );
+define( 'EUAIACTREADY_VERSION', '2.2.6' );
 define( 'EUAIACTREADY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EUAIACTREADY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'EUAIACTREADY_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -51,6 +50,15 @@ function euaiactready_activate() {
 }
 
 register_activation_hook( __FILE__, 'euaiactready_activate' );
+
+/**
+ * Load the bundled translations. WordPress 6.0 does not find them on its own.
+ */
+function euaiactready_load_textdomain() {
+	load_plugin_textdomain( 'eu-ai-act-ready', false, dirname( EUAIACTREADY_PLUGIN_BASENAME ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed for the bundled files.
+}
+
+add_action( 'init', 'euaiactready_load_textdomain', 0 );
 
 /**
  * The core plugin class.

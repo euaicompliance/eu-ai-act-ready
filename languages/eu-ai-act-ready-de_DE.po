@@ -28,13 +28,13 @@ msgstr "Alle Medien"
 #: includes/class-euaiactready-media-transparency.php:1699
 #, php-format
 msgid "Detection complete! Confidence is %s%%, below threshold."
-msgstr "Erkennung abgeschlossen! Konfidenz beträgt %s%%, unter Schwellenwert. "
+msgstr "Erkennung abgeschlossen! Die Konfidenz beträgt %s%% und liegt unter dem Schwellenwert."
 
 #. translators: %s: Confidence percentage.
 #: includes/class-euaiactready-media-transparency.php:1694
 #, php-format
 msgid "Detection complete! AI detected with %s%% confidence."
-msgstr "Erkennung abgeschlossen! KI erkannt mit %s%% Konfidenz. "
+msgstr "Erkennung abgeschlossen! KI mit %s%% Konfidenz erkannt."
 
 #: includes/class-euaiactready-media-transparency.php:1673
 msgid "Could not detect AI information for this attachment."
@@ -62,7 +62,7 @@ msgstr "Erwägen Sie eine manuelle Markierung, wenn Sie wissen, dass dies KI-gen
 
 #: includes/class-euaiactready-media-transparency.php:1557
 msgid "Some AI indicators found, but confidence is below threshold."
-msgstr "Einige KI-Indikatoren gefunden, aber Konfidenz liegt unter Schwellenwert."
+msgstr "Einige KI-Indikatoren gefunden, aber die Konfidenz liegt unter dem Schwellenwert."
 
 #: includes/class-euaiactready-media-transparency.php:1550
 #: includes/class-euaiactready-media-transparency.php:1845
@@ -94,7 +94,7 @@ msgstr "Konfidenz:"
 #: includes/class-euaiactready-media-transparency.php:1500
 #: includes/class-euaiactready-media-transparency.php:1809
 msgid "This image has not been scanned for AI indicators yet. Click the \"Re-check AI Detection\" button below to scan this image."
-msgstr "Dieses Bild wurde noch nicht auf KI-Indikatoren geprüft. Klicken Sie auf die Schaltfläche „KI-Erkennung erneut prüfen“ unten, um dieses Bild zu scannen. "
+msgstr "Dieses Bild wurde noch nicht auf KI-Indikatoren geprüft. Klicken Sie auf die Schaltfläche „KI-Erkennung erneut prüfen“ unten, um dieses Bild zu scannen."
 
 #: includes/class-euaiactready-media-transparency.php:1496
 #: includes/class-euaiactready-media-transparency.php:1805
@@ -104,7 +104,7 @@ msgstr "Noch kein Scan durchgeführt"
 #: includes/class-euaiactready-media-transparency.php:1490
 #: includes/class-euaiactready-media-transparency.php:1798
 msgid "Check this box to manually mark this image as AI-generated. This will display transparency labels on the frontend."
-msgstr "Aktivieren Sie dieses Kontrollkästchen, um dieses Bild manuell als KI-generiert zu markieren. Dies zeigt Transparenzhinweise im Frontend an. "
+msgstr "Aktivieren Sie dieses Kontrollkästchen, um dieses Bild manuell als KI-generiert zu markieren. Dies zeigt Transparenzhinweise im Frontend an."
 
 #: includes/class-euaiactready-media-transparency.php:1488
 #: includes/class-euaiactready-media-transparency.php:1795
@@ -140,16 +140,12 @@ msgid "AI-Generated Image (%s)"
 msgstr "KI-generiertes Bild (%s)"
 
 #: includes/class-euaiactready-media-transparency.php:889
-msgid "C2PA Sidecar Verified AI"
-msgstr "C2PA-Sidecar-verifizierte KI"
+msgid "AI (C2PA sidecar file)"
+msgstr "KI (C2PA-Sidecar-Datei)"
 
 #: includes/class-euaiactready-media-transparency.php:888
-msgid "IPTC Verified AI"
-msgstr "IPTC-verifizierte KI"
-
-#: includes/class-euaiactready-media-transparency.php:887
-msgid "C2PA Verified AI"
-msgstr "C2PA-verifizierte KI"
+msgid "AI (IPTC metadata)"
+msgstr "KI (IPTC-Metadaten)"
 
 #: includes/class-euaiactready-media-transparency.php:886
 msgid "AI Software"
@@ -205,10 +201,6 @@ msgstr "C2PA-Sidecar-KI-Angabe"
 msgid "IPTC AI source tag"
 msgstr "IPTC-KI-Quellen-Tag"
 
-#: includes/class-euaiactready-media-transparency.php:389
-msgid "C2PA AI verification"
-msgstr "C2PA-KI-Verifizierung"
-
 #: includes/class-euaiactready-media-transparency.php:386
 msgid "AI in model field"
 msgstr "KI im Modellfeld"
@@ -243,11 +235,11 @@ msgstr "KI in Verarbeitungssoftware"
 
 #: includes/class-euaiactready-media-transparency.php:378
 msgid "AI in software field"
-msgstr "KI im Softwarebereich"
+msgstr "KI im Software-Feld"
 
 #: includes/class-euaiactready-media-transparency.php:375
 msgid "Missing photo EXIF"
-msgstr "Fehlende Foto-EXIF"
+msgstr "Fehlende Foto-EXIF-Daten"
 
 #: includes/class-euaiactready-media-transparency.php:374
 msgid "Missing camera info"
@@ -354,7 +346,7 @@ msgstr "Manuell als KI-generiert markiert"
 #: includes/class-euaiactready-media-transparency.php:139
 #: includes/class-euaiactready-media-transparency.php:545
 msgid "Detection failed. Please try again."
-msgstr "Erkennung fehlgeschlagen. Bitte versuchen Sie es erneut. "
+msgstr "Erkennung fehlgeschlagen. Bitte versuchen Sie es erneut."
 
 #: includes/class-euaiactready-media-transparency.php:138
 #: includes/class-euaiactready-media-transparency.php:544
@@ -384,8 +376,8 @@ msgstr "Hinweis zu KI-Inhalten"
 #, php-format
 msgid "%s item unmarked as AI content."
 msgid_plural "%s items unmarked as AI content."
-msgstr[0] "%s Element als KI-Inhalt demarkiert."
-msgstr[1] "%s Elemente als KI-Inhalt demarkiert."
+msgstr[0] "Bei %s Element wurde die KI-Markierung entfernt."
+msgstr[1] "Bei %s Elementen wurde die KI-Markierung entfernt."
 
 #. translators: %s: Number of items marked as AI.
 #: includes/class-euaiactready-post-meta-box.php:490
@@ -415,7 +407,7 @@ msgstr "Ungültige Aktion."
 
 #: includes/class-euaiactready-post-meta-box.php:684
 msgid "Unmarked as AI content."
-msgstr "Als KI-Inhalt demarkiert."
+msgstr "Die KI-Markierung wurde entfernt."
 
 #: includes/class-euaiactready-post-meta-box.php:676
 msgid "Marked as AI content."
@@ -462,7 +454,7 @@ msgstr "Informationen vom letzten Scan werden aktualisiert..."
 
 #: admin/partials/dashboard.php:418
 msgid "Use Caption or Badge style for best visibility."
-msgstr "Verwenden Sie den Untertitel- oder Badge-Stil für beste Sichtbarkeit."
+msgstr "Verwenden Sie für beste Sichtbarkeit den Stil „Bildunterschrift“ oder „Badge“."
 
 #: admin/partials/dashboard.php:417
 msgid "Manually mark images in the Media Library editor."
@@ -553,7 +545,7 @@ msgstr "Inhalts-Transparenz"
 
 #: admin/partials/dashboard.php:334
 msgid "The plugin is installed and running, but no transparency notices will appear on your website's frontend until you enable at least one feature below. Visit Settings to activate the transparency features you need."
-msgstr "Das Plugin ist installiert und aktiv, aber es werden keine Transparenzhinweise im Frontend Ihrer Website angezeigt, bis Sie mindestens eine der folgenden Funktionen aktivieren. Besuchen Sie die Einstellungen, um die benötigten Transparenzfunktionen zu aktivieren. "
+msgstr "Das Plugin ist installiert und aktiv, aber es werden keine Transparenzhinweise im Frontend Ihrer Website angezeigt, bis Sie mindestens eine der folgenden Funktionen aktivieren. Besuchen Sie die Einstellungen, um die benötigten Transparenzfunktionen zu aktivieren."
 
 #: admin/partials/dashboard.php:333
 msgid "EU AI Act Ready Plugin is Active, but Transparency Notices are Disabled"
@@ -565,7 +557,7 @@ msgstr "Transparenzstatus"
 
 #: admin/partials/dashboard.php:301
 msgid "Manually Unmarked"
-msgstr "Manuell entmarkiert"
+msgstr "Markierung manuell entfernt"
 
 #: admin/partials/dashboard.php:274
 msgid "AI Images Detected"
@@ -581,11 +573,11 @@ msgstr "KI-Beiträge erkannt"
 
 #: admin/partials/dashboard.php:224
 msgid "Total AI Content Detected"
-msgstr "Gesamt erkannte KI-Inhalte"
+msgstr "Insgesamt erkannte KI-Inhalte"
 
 #: admin/partials/dashboard.php:204
 msgid "Do not refresh or leave this page until the scan is complete. If you interrupt it, scanned images are saved and you can restart anytime to continue."
-msgstr "Aktualisieren oder verlassen Sie diese Seite nicht, bis der Scan abgeschlossen ist. Wenn Sie ihn unterbrechen, werden gescannte Bilder gespeichert und Sie können jederzeit neu starten, um fortzufahren. "
+msgstr "Aktualisieren oder verlassen Sie diese Seite nicht, bis der Scan abgeschlossen ist. Wenn Sie ihn unterbrechen, werden gescannte Bilder gespeichert und Sie können jederzeit neu starten, um fortzufahren."
 
 #: admin/partials/dashboard.php:204
 msgid "Warning:"
@@ -597,7 +589,7 @@ msgstr "SCANVORGANG LÄUFT"
 
 #: admin/partials/dashboard.php:199
 msgid "Image scan"
-msgstr "Bilder-Scan"
+msgstr "Bilderscan"
 
 #: admin/partials/dashboard.php:190
 msgid "This may take a few minutes depending on library size"
@@ -660,7 +652,7 @@ msgstr "Sie können die Offenlegungsstufe in der Editor-Seitenleiste beim Bearbe
 
 #: admin/partials/ai-content.php:48
 msgid "Manage content that has been marked with an AI disclosure level."
-msgstr "Verwalten Sie Inhalte, die mit einem KI-Offenlegungsgrad markiert wurden."
+msgstr "Verwalten Sie Inhalte, die mit einer KI-Offenlegungsstufe markiert wurden."
 
 #: admin/partials/ai-content.php:146
 msgid "Not set"
@@ -668,11 +660,11 @@ msgstr "Nicht festgelegt"
 
 #: admin/partials/settings.php:775
 msgid "Tooltip (Hover):"
-msgstr "Tooltipp (Hover):"
+msgstr "Tooltip (beim Überfahren):"
 
 #: admin/partials/settings.php:747
 msgid "Badge (Recommended):"
-msgstr "Badge (Empfohlen):"
+msgstr "Badge (empfohlen):"
 
 #: admin/partials/settings.php:731
 msgid "Inline Message:"
@@ -680,7 +672,7 @@ msgstr "Inline-Nachricht:"
 
 #: admin/partials/settings.php:712
 msgid "Banner (Prominent):"
-msgstr "Banner (Auffällig):"
+msgstr "Banner (auffällig):"
 
 #: admin/partials/settings.php:706
 msgid "Chatbot Notice Style Examples"
@@ -700,11 +692,11 @@ msgstr "Der Badge-Stil wird für Chatbots empfohlen, da er dezent, aber sichtbar
 
 #: admin/partials/settings.php:683
 msgid "Tooltip (Hover)"
-msgstr "Tooltipp (Hover)"
+msgstr "Tooltip (beim Überfahren)"
 
 #: admin/partials/settings.php:681
 msgid "Badge (Recommended)"
-msgstr "Badge (Empfohlen)"
+msgstr "Badge (empfohlen)"
 
 #: admin/partials/settings.php:680
 msgid "Inline Message"
@@ -712,7 +704,7 @@ msgstr "Inline-Nachricht"
 
 #: admin/partials/settings.php:679
 msgid "Banner (Prominent)"
-msgstr "Banner (Auffällig)"
+msgstr "Banner (auffällig)"
 
 #: admin/partials/settings.php:675
 msgid "Chatbot Notice Style"
@@ -724,7 +716,7 @@ msgstr "Chatbot-Plattform"
 
 #: admin/partials/settings.php:638
 msgid "Only enable this if you have an active chatbot plugin installed. Selecting a platform without having the chatbot will load unnecessary JavaScript."
-msgstr "Aktivieren Sie dies nur, wenn Sie ein aktives Chatbot-Plugin installiert haben. Wenn Sie eine Plattform auswählen, ohne den Chatbot zu haben, wird unnötiges JavaScript geladen. "
+msgstr "Aktivieren Sie dies nur, wenn Sie ein aktives Chatbot-Plugin installiert haben. Wenn Sie eine Plattform auswählen, ohne den Chatbot zu haben, wird unnötiges JavaScript geladen."
 
 #: admin/partials/settings.php:637
 msgid "Display transparency notices when users interact with AI-powered chatbots."
@@ -736,7 +728,7 @@ msgstr "Chatbot-Transparenz aktivieren"
 
 #: admin/partials/settings.php:625
 msgid "The notice relies on the chatbot loading correctly. If you don't see it, try clearing your cache or checking the browser console."
-msgstr "Der Hinweis setzt voraus, dass der Chatbot korrekt lädt. Wenn Sie ihn nicht sehen, leeren Sie den Cache oder prüfen Sie die Browser-Konsole. "
+msgstr "Der Hinweis setzt voraus, dass der Chatbot korrekt lädt. Wenn Sie ihn nicht sehen, leeren Sie den Cache oder prüfen Sie die Browser-Konsole."
 
 #: admin/partials/settings.php:621
 msgid "The plugin detects the chat widget on the frontend and appends the compliance notice."
@@ -803,7 +795,7 @@ msgstr "Beispielbild"
 
 #: admin/partials/settings.php:544
 msgid "Caption Style (Recommended):"
-msgstr "Beschriftungsstil (Empfohlen):"
+msgstr "Stil „Bildunterschrift“ (empfohlen):"
 
 #: admin/partials/settings.php:538
 msgid "Label Style Examples"
@@ -831,11 +823,11 @@ msgstr "Legt fest, wie sicher sich das System sein muss, bevor ein Bild als KI-g
 
 #: admin/partials/settings.php:519
 msgid "Strict (70% confidence)"
-msgstr "Streng (70 % Sicherheit)"
+msgstr "Streng (70 % Konfidenz)"
 
 #: admin/partials/settings.php:518
 msgid "Very Conservative (50% confidence)"
-msgstr "Sehr konservativ (50 % Sicherheit)"
+msgstr "Sehr konservativ (50 % Konfidenz)"
 
 #: admin/partials/settings.php:517
 msgid "Conservative (40% confidence) - Recommended"
@@ -908,8 +900,8 @@ msgid "Labels will appear on images identified or manually marked as AI-generate
 msgstr "Labels werden auf Bildern angezeigt, die als KI-generiert erkannt oder manuell als KI-generiert markiert wurden – basierend auf Ihren Einstellungen unten."
 
 #: admin/partials/settings.php:391
-msgid "Use the \"AI Meta Box\" when editing an image to manually mark/unmark if detection is incorrect."
-msgstr "Verwenden Sie beim Bearbeiten eines Bildes die „AI Meta Box“, um es manuell zu markieren/entmarkieren, wenn die Erkennung falsch ist."
+msgid "Use the \"AI Generation Info\" box when editing an image to manually mark/unmark if detection is incorrect."
+msgstr "Wenn die Erkennung falsch ist, setzen oder entfernen Sie die Markierung beim Bearbeiten des Bildes manuell in der Box „KI-Generierungsinfo“."
 
 #: admin/partials/settings.php:391
 msgid "Manual Control:"
@@ -917,7 +909,7 @@ msgstr "Manuelle Steuerung:"
 
 #: admin/partials/settings.php:390
 msgid "Check the \"AI\" column in the Media Library for confidence scores or status."
-msgstr "Prüfen Sie in der Mediathek die Spalte „AI“ auf Konfidenzwerte oder Status."
+msgstr "Prüfen Sie in der Mediathek die Spalte „KI“ auf Konfidenzwerte oder den Status."
 
 #: admin/partials/settings.php:390
 msgid "Review Detection:"
@@ -1001,7 +993,7 @@ msgstr "In Auszügen anzeigen"
 
 #: admin/partials/settings.php:262
 msgid "Leave empty to use the default message. You can customize the transparency notice text."
-msgstr "Leer lassen, um die Standardmeldung zu verwenden. Sie können den Text des Transparenzhinweises anpassen. "
+msgstr "Leer lassen, um die Standardmeldung zu verwenden. Sie können den Text des Transparenzhinweises anpassen."
 
 #: admin/partials/settings.php:258
 msgid "Custom Notice Message"
@@ -1042,7 +1034,7 @@ msgstr "Transparenzhinweise aktivieren"
 
 #: admin/partials/settings.php:212
 msgid "Notices only appear on content explicitly marked as AI. They do not appear automatically."
-msgstr "Hinweise erscheinen nur bei Inhalten, die ausdrücklich als KI markiert sind. Sie erscheinen nicht automatisch. "
+msgstr "Hinweise erscheinen nur bei Inhalten, die ausdrücklich als KI markiert sind. Sie erscheinen nicht automatisch."
 
 #: admin/partials/settings.php:212
 msgid "Important:"
@@ -1058,8 +1050,8 @@ msgid "Frontend Display:"
 msgstr "Frontend-Anzeige:"
 
 #: admin/partials/settings.php:207
-msgid "Look for the \"EU AI Act Ready\" box in the sidebar (or use Quick Edit) and check \"Mark as AI-Generated\"."
-msgstr "Suchen Sie in der Seitenleiste (oder per Quick Edit) nach der Box „EU AI Act Ready“ und aktivieren Sie „Als KI-generiert markieren“."
+msgid "In the \"AI Content Disclosure\" box in the sidebar (or the \"AI Content\" field in Quick Edit), choose any level except \"No AI used\"."
+msgstr "Wählen Sie in der Seitenleiste in der Box „KI-Inhalts-Offenlegung“ (oder per Quick Edit im Feld „KI-Inhalte“) eine beliebige Stufe außer „Keine KI verwendet“."
 
 #: admin/partials/settings.php:207
 msgid "Mark as AI:"
@@ -1126,7 +1118,7 @@ msgstr "Aktionen"
 
 #: admin/partials/ai-images.php:223
 msgid "Date Unmarked"
-msgstr "Datum nicht gekennzeichnet"
+msgstr "Markierung entfernt am"
 
 #: admin/partials/ai-images.php:220
 msgid "Image"
@@ -1152,7 +1144,7 @@ msgstr "Bilder, deren Kennzeichnung Sie entfernen, werden hier angezeigt."
 
 #: admin/partials/ai-images.php:202
 msgid "No content currently unmarked."
-msgstr "Derzeit sind keine Inhalte ohne Kennzeichnung vorhanden."
+msgstr "Derzeit gibt es keine Inhalte, deren Markierung entfernt wurde."
 
 #: admin/partials/ai-content.php:107
 #: admin/partials/ai-images.php:157
@@ -1220,7 +1212,7 @@ msgstr "Es wurden noch keine Bilder als KI-generiert erkannt."
 
 #: admin/partials/ai-images.php:90
 msgid "Unmarked / Ignored"
-msgstr "Nicht gekennzeichnet / Ignoriert"
+msgstr "Markierung entfernt / Ignoriert"
 
 #: admin/partials/ai-images.php:86
 msgid "Detected AI Images"
@@ -1250,7 +1242,7 @@ msgstr "Bild erfolgreich als KI markiert"
 
 #: admin/class-euaiactready-admin.php:759
 msgid "Image restored to scan queue successfully"
-msgstr "Bild erfolgreich zur Scan-Warteschlange wiederhergestellt"
+msgstr "Das Bild wurde wieder in die Scan-Warteschlange aufgenommen"
 
 #: admin/class-euaiactready-admin.php:712
 msgid "Image unmarked successfully"
@@ -1302,7 +1294,7 @@ msgstr "Scan abgeschlossen!"
 
 #: admin/class-euaiactready-admin.php:510
 msgid "Scan session expired. Please start again."
-msgstr "Scan-Sitzung abgelaufen. Bitte starten Sie erneut. "
+msgstr "Scan-Sitzung abgelaufen. Bitte starten Sie erneut."
 
 #: admin/class-euaiactready-admin.php:370
 #: admin/class-euaiactready-admin.php:393
@@ -1353,7 +1345,7 @@ msgstr "Dashboard"
 #: admin/class-euaiactready-admin.php:138
 #: admin/class-euaiactready-admin.php:139
 msgid "EU AI Act Ready"
-msgstr ""
+msgstr "EU AI Act Ready"
 
 #: admin/class-euaiactready-admin.php:128
 msgid "Previous scan results cleared."
@@ -1385,7 +1377,7 @@ msgstr "Ergebnisse speichern"
 
 #: admin/class-euaiactready-admin.php:121
 msgid "We found a partially completed media scan. What would you like to do?"
-msgstr "Wir haben einen teilweise abgeschlossenen Medienscan gefunden. Was möchten Sie tun? "
+msgstr "Wir haben einen teilweise abgeschlossenen Medienscan gefunden. Was möchten Sie tun?"
 
 #: admin/class-euaiactready-admin.php:120
 #: admin/partials/bulk-scan-modal.php:21
@@ -1395,11 +1387,11 @@ msgstr "Scan unterbrochen"
 #: admin/class-euaiactready-admin.php:96
 #: admin/class-euaiactready-admin.php:119
 msgid "An error occurred. Please try again."
-msgstr "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut. "
+msgstr "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
 
 #: admin/class-euaiactready-admin.php:118
 msgid "Failed to unmark content."
-msgstr "Inhalt konnte nicht als KI-generiert aufgehoben werden."
+msgstr "Die KI-Markierung des Inhalts konnte nicht entfernt werden."
 
 #: admin/class-euaiactready-admin.php:117
 msgid "Unmark"
@@ -1417,12 +1409,12 @@ msgstr "Möchten Sie die Markierung dieses Inhalts als KI-generiert wirklich auf
 #. Author URI of the plugin
 #: eu-ai-act-ready.php
 msgid "https://eu-ai-act-ready.com/"
-msgstr ""
+msgstr "https://eu-ai-act-ready.com/"
 
 #. Description of the plugin
 #: eu-ai-act-ready.php
 msgid "Disclose AI-generated content, media, and chatbots with transparent visitor notices, supporting transparency under Article 50 of the EU AI Act."
-msgstr ""
+msgstr "Legen Sie KI-generierte Inhalte, Medien und Chatbots mit transparenten Besucherhinweisen offen und unterstützen Sie so die Transparenz nach Artikel 50 des EU AI Act."
 
 #: admin/partials/settings.php:424
 msgid "Label Background Images (Bricks)"
@@ -1430,7 +1422,7 @@ msgstr "Hintergrundbilder kennzeichnen (Bricks)"
 
 #: admin/partials/settings.php:428
 msgid "Also label AI-generated images used as CSS background images in Bricks Builder. The badge is placed inside the element, which makes that element a positioning context."
-msgstr "Kennzeichnet auch KI-generierte Bilder, die in Bricks Builder als CSS-Hintergrundbild eingesetzt werden. Das Abzeichen wird im Element platziert, wodurch dieses Element zum Positionierungskontext wird."
+msgstr "Kennzeichnet auch KI-generierte Bilder, die in Bricks Builder als CSS-Hintergrundbild eingesetzt werden. Das Badge wird im Element platziert, wodurch dieses Element zum Positionierungskontext wird."
 
 #: includes/class-euaiactready-media-transparency.php:1212
 msgid "Top left"
@@ -1474,7 +1466,7 @@ msgstr "Größe der Kennzeichnung"
 
 #: admin/partials/settings.php:458
 msgid "Compact renders a smaller, translucent label that sits over the image rather than on top of it."
-msgstr "Kompakt zeigt eine kleinere, transparente Kennzeichnung, die über dem Bild liegt statt darauf zu kleben."
+msgstr "Kompakt zeigt eine kleinere, halbtransparente Kennzeichnung, die dezent über dem Bild liegt."
 
 #: admin/partials/settings.php:464
 msgid "Hover Tooltip"
@@ -1551,12 +1543,12 @@ msgstr "Bitte warten Sie einen Moment, bevor Sie erneut synchronisieren."
 #: includes/class-euaiactready-ai-tools.php:169
 #, php-format
 msgid "Registry refreshed: %1$d tools, %2$d detected on this site."
-msgstr "Verzeichnis aktualisiert: %1$d Werkzeuge, %2$d auf dieser Website erkannt."
+msgstr "Register aktualisiert: %1$d Tools, %2$d auf dieser Website erkannt."
 
 #: includes/class-euaiactready-ai-tools.php:194
 #: includes/class-euaiactready-ai-tools.php:251
 msgid "Invalid tool ID."
-msgstr "Ungültige Werkzeug-ID."
+msgstr "Ungültige Tool-ID."
 
 #: includes/class-euaiactready-ai-tools.php:223
 msgid "Slug and name are required."
@@ -1564,11 +1556,11 @@ msgstr "Slug und Name sind erforderlich."
 
 #: includes/class-euaiactready-ai-tools.php:232
 msgid "Tool added and scan updated."
-msgstr "Werkzeug hinzugefügt und Scan aktualisiert."
+msgstr "Tool hinzugefügt und Scan aktualisiert."
 
 #: includes/class-euaiactready-ai-tools.php:258
 msgid "Tool removed."
-msgstr "Werkzeug entfernt."
+msgstr "Tool entfernt."
 
 #: admin/partials/settings.php:244
 msgid "Notice Position"
@@ -1592,17 +1584,17 @@ msgstr "Legt fest, ob der Hinweis über dem Inhalt, unter dem Inhalt oder an bei
 
 #: admin/class-euaiactready-admin.php:97
 msgid "Saving..."
-msgstr ""
+msgstr "Wird gespeichert..."
 
 #: admin/class-euaiactready-admin.php:99
 msgid "Remove this manual AI tool declaration?"
-msgstr ""
+msgstr "Diese manuelle Angabe eines KI-Tools entfernen?"
 
 #: admin/class-euaiactready-admin.php:158
 #: admin/class-euaiactready-admin.php:159
 #: admin/class-euaiactready-admin.php:355
 msgid "Assessment"
-msgstr ""
+msgstr "Bewertung"
 
 #: admin/class-euaiactready-admin.php:167
 #: admin/class-euaiactready-admin.php:168
@@ -1610,1044 +1602,1299 @@ msgstr ""
 #: admin/class-euaiactready-admin.php:353
 #: admin/partials/euaiactready-admin-ai-tools.php:76
 msgid "AI Systems"
-msgstr ""
+msgstr "KI-Systeme"
 
 #: admin/class-euaiactready-admin.php:194
 #: admin/class-euaiactready-admin.php:195
 #: admin/partials/ai-literacy.php:42
 msgid "AI Literacy"
-msgstr ""
+msgstr "KI-Kompetenz"
 
 #: admin/class-euaiactready-admin.php:279
 #: admin/partials/ai-literacy.php:19
 #: admin/partials/assessment.php:19
 #: admin/partials/report.php:22
 msgid "Unauthorized."
-msgstr ""
+msgstr "Keine Berechtigung."
 
 #: admin/class-euaiactready-admin.php:296
 msgid "EU AI Act Readiness"
-msgstr ""
+msgstr "Bereitschaft für den EU AI Act"
 
 #: admin/class-euaiactready-admin.php:337
 msgid "Compliance Readiness"
-msgstr ""
+msgstr "Compliance-Bereitschaft"
 
 #: admin/partials/ai-content.php:55
 msgid "No content has been marked with an AI disclosure level yet."
-msgstr ""
+msgstr "Es wurden noch keine Inhalte mit einer KI-Offenlegungsstufe markiert."
 
 #: admin/partials/ai-content.php:78
 msgid "Disclosure Level"
-msgstr ""
+msgstr "Offenlegungsstufe"
 
 #: admin/partials/ai-literacy.php:30
 msgid "Literacy checklist saved."
-msgstr ""
+msgstr "Checkliste zur KI-Kompetenz gespeichert."
 
 #: admin/partials/ai-literacy.php:50
 msgid "Article 4 - AI Literacy Obligations"
-msgstr ""
+msgstr "Artikel 4 - Pflichten zur KI-Kompetenz"
 
 #: admin/partials/ai-literacy.php:52
 msgid "Article 4 of the EU AI Act requires deployers of AI systems to ensure that their staff possess sufficient AI literacy to understand and oversee AI tools in use. Use this checklist to track your compliance with these obligations."
-msgstr ""
+msgstr "Artikel 4 des EU AI Act verpflichtet Betreiber von KI-Systemen, sicherzustellen, dass ihr Personal über ausreichende KI-Kompetenz verfügt, um die eingesetzten KI-Tools zu verstehen und zu beaufsichtigen. Mit dieser Checkliste verfolgen Sie, wie Sie diese Pflichten erfüllen."
 
 #: admin/partials/ai-literacy.php:61
 #: admin/partials/ai-literacy.php:152
 msgid "Complete"
-msgstr ""
+msgstr "Abgeschlossen"
 
 #: admin/partials/ai-literacy.php:61
 #: admin/partials/ai-literacy.php:153
 msgid "In progress"
-msgstr ""
+msgstr "In Bearbeitung"
 
 #: admin/partials/ai-literacy.php:68
 msgid "Compliance Checklist"
-msgstr ""
+msgstr "Compliance-Checkliste"
 
 #: admin/partials/ai-literacy.php:70
 msgid "Check each item when the obligation has been addressed for your organisation. Your answers are saved to this site only and are not transmitted externally."
-msgstr ""
+msgstr "Haken Sie jeden Punkt ab, sobald die Pflicht in Ihrer Organisation berücksichtigt wurde. Ihre Antworten werden nur auf dieser Website gespeichert und nicht nach außen übertragen."
 
 #: admin/partials/ai-literacy.php:93
 msgid "Save Checklist"
-msgstr ""
+msgstr "Checkliste speichern"
 
 #: admin/partials/ai-literacy.php:99
 msgid "What Article 4 Requires"
-msgstr ""
+msgstr "Was Artikel 4 verlangt"
 
 #: admin/partials/ai-literacy.php:101
 msgid "Article 4 of the EU AI Act applies to providers and deployers of AI systems. As a website operator using AI tools, you are considered a deployer. The Article requires you to take reasonable steps to ensure that staff and relevant stakeholders have sufficient AI literacy."
-msgstr ""
+msgstr "Artikel 4 des EU AI Act gilt für Anbieter und Betreiber von KI-Systemen. Wenn Sie als Websitebetreiber KI-Tools einsetzen, gelten Sie als Betreiber im Sinne der Verordnung. Der Artikel verlangt, dass Sie angemessene Maßnahmen ergreifen, damit Personal und relevante Beteiligte über ausreichende KI-Kompetenz verfügen."
 
 #: admin/partials/ai-literacy.php:104
 msgid "This means ensuring that people who work with or are affected by AI tools understand:"
-msgstr ""
+msgstr "Das bedeutet, sicherzustellen, dass Personen, die mit KI-Tools arbeiten oder von ihnen betroffen sind, Folgendes verstehen:"
 
 #: admin/partials/ai-literacy.php:107
 msgid "What AI systems are in use and what they do"
-msgstr ""
+msgstr "Welche KI-Systeme eingesetzt werden und was sie tun"
 
 #: admin/partials/ai-literacy.php:108
 msgid "The capabilities and limitations of those AI systems"
-msgstr ""
+msgstr "Die Fähigkeiten und Grenzen dieser KI-Systeme"
 
 #: admin/partials/ai-literacy.php:109
 msgid "The impact those systems may have on individuals and decisions"
-msgstr ""
+msgstr "Welche Auswirkungen diese Systeme auf Personen und Entscheidungen haben können"
 
 #: admin/partials/ai-literacy.php:110
 msgid "How to identify and escalate concerns about AI behaviour"
-msgstr ""
+msgstr "Wie Bedenken zum Verhalten der KI erkannt und weitergegeben werden"
 
 #: admin/partials/ai-literacy.php:114
 msgid "This plugin provides tools to support AI literacy obligations. It does not provide legal advice and cannot guarantee compliance. Consult a legal professional for formal compliance assessment."
-msgstr ""
+msgstr "Dieses Plugin stellt Werkzeuge bereit, die die Pflichten zur KI-Kompetenz unterstützen. Es bietet keine Rechtsberatung und kann die Einhaltung der Vorschriften nicht garantieren. Für eine verbindliche Compliance-Prüfung wenden Sie sich an eine juristische Fachkraft."
 
 #: admin/partials/ai-literacy.php:117
 msgid "Creating a dated record:"
-msgstr ""
+msgstr "Einen datierten Nachweis erstellen:"
 
 #: admin/partials/ai-literacy.php:118
 msgid "To generate a dated compliance document that includes your AI literacy status alongside your readiness score and AI systems, use the Export Report button on the Dashboard."
-msgstr ""
+msgstr "Um ein datiertes Compliance-Dokument zu erstellen, das neben Ihrem Bereitschaftswert und Ihren KI-Systemen auch den Stand Ihrer KI-Kompetenz enthält, verwenden Sie die Schaltfläche „Bericht exportieren“ im Dashboard."
 
 #: admin/partials/ai-literacy.php:120
 msgid "Go to Dashboard"
-msgstr ""
+msgstr "Zum Dashboard"
 
 #: admin/partials/assessment.php:34
 msgid "Assessment saved."
-msgstr ""
+msgstr "Bewertung gespeichert."
 
 #: admin/partials/assessment.php:56
 #: admin/partials/report.php:260
 msgid "Compliance Assessment"
-msgstr ""
+msgstr "Compliance-Bewertung"
 
 #: admin/partials/assessment.php:62
 msgid "EU AI Act Self-Assessment"
-msgstr ""
+msgstr "Selbstbewertung zum EU AI Act"
 
 #: admin/partials/assessment.php:64
 msgid "Answer the questions below to identify which EU AI Act transparency obligations apply to your site. Your answers are used to tailor the readiness score and recommended actions."
-msgstr ""
+msgstr "Beantworten Sie die folgenden Fragen, um festzustellen, welche Transparenzpflichten des EU AI Act für Ihre Website gelten. Ihre Antworten werden verwendet, um den Bereitschaftswert und die empfohlenen Maßnahmen anzupassen."
 
 #: admin/partials/assessment.php:69
 msgid "Assessment complete. You can update your answers at any time."
-msgstr ""
+msgstr "Bewertung abgeschlossen. Sie können Ihre Antworten jederzeit aktualisieren."
 
 #: admin/partials/assessment.php:79
 msgid "Your Results"
-msgstr ""
+msgstr "Ihre Ergebnisse"
 
 #: admin/partials/assessment.php:83
 msgid "Update Answers"
-msgstr ""
+msgstr "Antworten aktualisieren"
 
 #: admin/partials/assessment.php:90
 #: admin/partials/assessment.php:203
 msgid "Your Applicable Obligations"
-msgstr ""
+msgstr "Für Sie geltende Pflichten"
 
 #: admin/partials/assessment.php:103
 #: admin/partials/assessment.php:256
 msgid "Configure"
-msgstr ""
+msgstr "Konfigurieren"
 
 #: admin/partials/assessment.php:110
 msgid "Based on your current answers, no specific Article 50 obligations were flagged. Your answers are saved for reference."
-msgstr ""
+msgstr "Aufgrund Ihrer aktuellen Antworten wurden keine besonderen Pflichten nach Artikel 50 festgestellt. Ihre Antworten sind zur Dokumentation gespeichert."
 
 #. translators: %d: question number
 #: admin/partials/assessment.php:153
 #, php-format
 msgid "Question %d"
-msgstr ""
+msgstr "Frage %d"
 
 #: admin/partials/assessment.php:162
 #: admin/partials/report.php:282
 msgid "Sometimes"
-msgstr ""
+msgstr "Manchmal"
 
 #: admin/partials/assessment.php:188
 #: admin/partials/assessment.php:215
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #: admin/partials/assessment.php:193
 #: admin/partials/assessment.php:224
 msgid "Save Assessment"
-msgstr ""
+msgstr "Bewertung speichern"
 
 #: admin/partials/assessment.php:199
 msgid "These results are not yet saved. Click Save Assessment to record them, or click Configure on any obligation below - both will save your assessment automatically."
-msgstr ""
+msgstr "Diese Ergebnisse sind noch nicht gespeichert. Klicken Sie auf „Bewertung speichern“, um sie festzuhalten, oder bei einer Pflicht auf „Konfigurieren“ - in beiden Fällen wird Ihre Bewertung automatisch gespeichert."
 
 #: admin/partials/assessment.php:204
 msgid "Based on your answers, here are the EU AI Act obligations that apply to your site. Save the assessment to record these results and update your readiness score."
-msgstr ""
+msgstr "Aufgrund Ihrer Antworten gelten die folgenden Pflichten des EU AI Act für Ihre Website. Speichern Sie die Bewertung, um diese Ergebnisse festzuhalten und Ihren Bereitschaftswert zu aktualisieren."
 
 #: admin/partials/assessment.php:206
 msgid "Calculating your obligations..."
-msgstr ""
+msgstr "Ihre Pflichten werden ermittelt..."
 
 #: admin/partials/assessment.php:219
 msgid "Next"
-msgstr ""
+msgstr "Weiter"
 
 #. translators: %1$d: current step number, %2$d: total number of steps
 #: admin/partials/assessment.php:238
 #, php-format
 msgid "Step %1$d of %2$d"
-msgstr ""
+msgstr "Schritt %1$d von %2$d"
 
 #: admin/partials/assessment.php:254
 msgid "Based on your current answers, no specific Article 50 obligations were flagged. Save your answers to record them for reference."
-msgstr ""
+msgstr "Aufgrund Ihrer aktuellen Antworten wurden keine besonderen Pflichten nach Artikel 50 festgestellt. Speichern Sie Ihre Antworten zur Dokumentation."
 
 #: admin/partials/assessment.php:255
 msgid "Based on your answers, the following EU AI Act obligations apply to your site:"
-msgstr ""
+msgstr "Aufgrund Ihrer Antworten gelten die folgenden Pflichten des EU AI Act für Ihre Website:"
 
 #: admin/partials/assessment.php:258
 msgid "Results"
-msgstr ""
+msgstr "Ergebnisse"
 
 #: admin/partials/dashboard.php:130
 msgid "Compliance Readiness Score"
-msgstr ""
+msgstr "Wert der Compliance-Bereitschaft"
 
 #: admin/partials/dashboard.php:135
 msgid "Each factor represents a key EU AI Act obligation. Address all six to reach 100."
-msgstr ""
+msgstr "Jeder Faktor steht für eine zentrale Pflicht des EU AI Act. Bearbeiten Sie alle sechs, um 100 zu erreichen."
 
 #: admin/partials/dashboard.php:140
 msgid "Export Report"
-msgstr ""
+msgstr "Bericht exportieren"
 
 #: admin/partials/dashboard.php:147
 msgid "Items to address:"
-msgstr ""
+msgstr "Offene Punkte:"
 
 #: admin/partials/dashboard.php:261
 msgid "AI Custom Post Types Detected"
-msgstr ""
+msgstr "KI-Inhalte in eigenen Inhaltstypen erkannt"
 
 #: admin/partials/dashboard.php:289
 msgid "AI Systems Detected"
-msgstr ""
+msgstr "KI-Systeme erkannt"
 
 #: admin/partials/dashboard.php:391
 #: admin/partials/report.php:230
 msgid "AI Systems Notice"
-msgstr ""
+msgstr "Hinweis zu KI-Systemen"
 
 #: admin/partials/dashboard.php:427
 msgid "EU AI Act Enforcement Timeline"
-msgstr ""
+msgstr "Zeitplan zur Durchsetzung des EU AI Act"
 
 #: admin/partials/dashboard.php:430
 msgid "Key dates for EU AI Act enforcement. Dates shown in green are already in effect."
-msgstr ""
+msgstr "Wichtige Termine zur Durchsetzung des EU AI Act. Grün dargestellte Termine gelten bereits."
 
 #: admin/partials/dashboard.php:437
 msgid "February 2025"
-msgstr ""
+msgstr "Februar 2025"
 
 #: admin/partials/dashboard.php:438
 msgid "Prohibited AI practices banned"
-msgstr ""
+msgstr "Verbotene KI-Praktiken sind untersagt"
 
 #: admin/partials/dashboard.php:439
 msgid "Ban on unacceptable-risk AI systems: subliminal manipulation, social scoring by governments, and real-time remote biometric surveillance."
-msgstr ""
+msgstr "Verbot von KI-Systemen mit unannehmbarem Risiko: unterschwellige Manipulation, Social Scoring durch Behörden und biometrische Fernüberwachung in Echtzeit."
 
 #: admin/partials/dashboard.php:443
 msgid "August 2025"
-msgstr ""
+msgstr "August 2025"
 
 #: admin/partials/dashboard.php:444
 msgid "Transparency obligations now in force (Article 50)"
-msgstr ""
+msgstr "Transparenzpflichten jetzt in Kraft (Artikel 50)"
 
 #: admin/partials/dashboard.php:445
 msgid "Chatbot disclosure, deepfake labeling, AI-generated content transparency. This is what this plugin helps you address."
-msgstr ""
+msgstr "Offenlegung von Chatbots, Kennzeichnung von Deepfakes, Transparenz bei KI-generierten Inhalten. Dabei unterstützt Sie dieses Plugin."
 
 #: admin/partials/dashboard.php:449
 msgid "August 2026"
-msgstr ""
+msgstr "August 2026"
 
 #: admin/partials/dashboard.php:450
 msgid "Full Act enforceable - GPAI model obligations"
-msgstr ""
+msgstr "Vollständige Anwendbarkeit - Pflichten für GPAI-Modelle"
 
 #: admin/partials/dashboard.php:451
 msgid "General Purpose AI (GPAI) model providers must comply with transparency, copyright, and systemic risk requirements."
-msgstr ""
+msgstr "Anbieter von KI-Modellen mit allgemeinem Verwendungszweck (GPAI) müssen Anforderungen zu Transparenz, Urheberrecht und systemischen Risiken erfüllen."
 
 #: admin/partials/dashboard.php:455
 msgid "August 2027"
-msgstr ""
+msgstr "August 2027"
 
 #: admin/partials/dashboard.php:456
 msgid "High-risk AI obligations extended"
-msgstr ""
+msgstr "Pflichten für Hochrisiko-KI erweitert"
 
 #: admin/partials/dashboard.php:457
 msgid "Additional requirements for high-risk AI systems in areas such as critical infrastructure, education, employment, and essential services."
-msgstr ""
+msgstr "Zusätzliche Anforderungen an Hochrisiko-KI-Systeme in Bereichen wie kritische Infrastruktur, Bildung, Beschäftigung und grundlegende Dienstleistungen."
 
 #. translators: %d: number of months until the deadline
 #: admin/partials/dashboard.php:480
 #, php-format
 msgid "%d month away"
 msgid_plural "%d months away"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "noch %d Monat"
+msgstr[1] "noch %d Monate"
 
 #: admin/partials/dashboard.php:484
 msgid "This month"
-msgstr ""
+msgstr "Diesen Monat"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:32
 msgid "Content AI"
-msgstr ""
+msgstr "Inhalts-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:33
 msgid "SEO AI"
-msgstr ""
+msgstr "SEO-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:34
 msgid "Image AI"
-msgstr ""
+msgstr "Bild-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:35
 msgid "Chatbot"
-msgstr ""
+msgstr "Chatbot"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:36
 msgid "Video / Media AI"
-msgstr ""
+msgstr "Video-/Medien-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:37
 msgid "Translation AI"
-msgstr ""
+msgstr "Übersetzungs-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:38
 msgid "AI Search"
-msgstr ""
+msgstr "KI-Suche"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:39
 msgid "Personalisation AI"
-msgstr ""
+msgstr "Personalisierungs-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:40
 msgid "Commerce AI"
-msgstr ""
+msgstr "Commerce-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:41
 msgid "Security AI"
-msgstr ""
+msgstr "Sicherheits-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:42
 msgid "Voice AI"
-msgstr ""
+msgstr "Sprach-KI"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:43
 msgid "Other"
-msgstr ""
+msgstr "Sonstiges"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:83
 msgid "AI Systems Registry"
-msgstr ""
+msgstr "Register der KI-Systeme"
 
 #. translators: %d is the number of tools in the registry
 #: admin/partials/euaiactready-admin-ai-tools.php:90
 #, php-format
 msgid "%d known AI systems"
-msgstr ""
+msgstr "%d bekannte KI-Systeme"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:100
 msgid "Up to date"
-msgstr ""
+msgstr "Aktuell"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:103
 msgid "Sync failed"
-msgstr ""
+msgstr "Synchronisierung fehlgeschlagen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:106
 msgid "Never synced"
-msgstr ""
+msgstr "Noch nie synchronisiert"
 
 #. translators: %s is a human-readable time ago string
 #: admin/partials/euaiactready-admin-ai-tools.php:116
 #, php-format
 msgid "Last synced %s ago"
-msgstr ""
+msgstr "Zuletzt synchronisiert vor %s"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:128
 msgid "Sync AI Systems"
-msgstr ""
+msgstr "KI-Systeme synchronisieren"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:136
 msgid "Frontend Disclosure Notice"
-msgstr ""
+msgstr "Offenlegungshinweis im Frontend"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:138
 msgid "When enabled, a disclosure notice listing your AI tools is added to the footer of every page on your site. Only tools with \"Show in notice\" toggled on below will appear in it."
-msgstr ""
+msgstr "Wenn aktiviert, wird in der Fußzeile jeder Seite Ihrer Website ein Offenlegungshinweis mit Ihren KI-Tools eingefügt. Darin erscheinen nur Tools, bei denen unten „Im Hinweis anzeigen“ eingeschaltet ist."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:145
 msgid "Enable notice"
-msgstr ""
+msgstr "Hinweis aktivieren"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:148
 #: admin/partials/euaiactready-admin-ai-tools.php:157
 msgid "Show AI Tools disclosure notice on the frontend"
-msgstr ""
+msgstr "Offenlegungshinweis zu KI-Tools im Frontend anzeigen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:162
 msgid "Notice style"
-msgstr ""
+msgstr "Hinweisstil"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:166
 msgid "Floating badge — bottom-right corner (Recommended)"
-msgstr ""
+msgstr "Schwebendes Badge - Ecke unten rechts (empfohlen)"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:167
 msgid "Banner — full-width bar at bottom"
-msgstr ""
+msgstr "Banner - Leiste über die volle Breite am unteren Rand"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:168
 msgid "Badge — compact inline chip"
-msgstr ""
+msgstr "Badge - kompakter Chip im Textfluss"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:169
 msgid "Inline — text block in content flow"
-msgstr ""
+msgstr "Inline - Textblock im Inhaltsfluss"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:170
 msgid "Modal — click a button to open"
-msgstr ""
+msgstr "Modal - Fenster per Klick auf eine Schaltfläche öffnen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:172
 msgid "Matches the styles used by Content and Chatbot transparency notices."
-msgstr ""
+msgstr "Entspricht den Stilen der Transparenzhinweise für Inhalte und Chatbots."
 
 #. translators: %d is the number of detected tools
 #: admin/partials/euaiactready-admin-ai-tools.php:186
 #, php-format
 msgid "Detected AI Tools (%d)"
-msgstr ""
+msgstr "Erkannte KI-Tools (%d)"
 
 #. translators: %s is a human-readable time ago string
 #: admin/partials/euaiactready-admin-ai-tools.php:195
 #, php-format
 msgid "last scanned %s ago"
-msgstr ""
+msgstr "zuletzt gescannt vor %s"
 
 #. translators: %s is a human-readable time ago string
 #: admin/partials/euaiactready-admin-ai-tools.php:207
 #, php-format
 msgid "Live page scan (JS signatures): last run %s ago. Tools detected this way are shown with a \"Script\" source tag."
-msgstr ""
+msgstr "Scan der Live-Seite (JS-Signaturen): letzter Lauf vor %s. So erkannte Tools werden mit der Quellenangabe „Skript“ angezeigt."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:218
 msgid "No AI tools detected on this site yet."
-msgstr ""
+msgstr "Auf dieser Website wurden noch keine KI-Tools erkannt."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:220
-msgid "Click \"Refresh Registry\" above to download the tool list and run the first scan."
-msgstr ""
+msgid "Click \"Sync AI Systems\" above to download the tool list and run the first scan."
+msgstr "Klicken Sie oben auf „KI-Systeme synchronisieren“, um die Tool-Liste herunterzuladen und den ersten Scan auszuführen."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:222
 msgid "This means none of your installed plugins match the registry. You can manually declare tools below."
-msgstr ""
+msgstr "Das bedeutet, dass keines Ihrer installierten Plugins im Register enthalten ist. Sie können Tools unten manuell angeben."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:230
 msgid "Tool"
-msgstr ""
+msgstr "Tool"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:231
 #: admin/partials/euaiactready-admin-ai-tools.php:337
 #: admin/partials/euaiactready-admin-ai-tools.php:355
 #: admin/partials/report.php:244
 msgid "Category"
-msgstr ""
+msgstr "Kategorie"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:232
 msgid "EU AI Act"
-msgstr ""
+msgstr "EU AI Act"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:233
 msgid "Source"
-msgstr ""
+msgstr "Quelle"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:234
 msgid "Show in notice"
-msgstr ""
+msgstr "Im Hinweis anzeigen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:268
 msgid "No disclosure required"
-msgstr ""
+msgstr "Keine Offenlegung erforderlich"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:273
 msgid "Manual"
-msgstr ""
+msgstr "Manuell"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:274
 msgid "Remove manual declaration"
-msgstr ""
+msgstr "Manuelle Angabe entfernen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:275
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:278
 msgid "Script"
-msgstr ""
+msgstr "Skript"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:280
 msgid "Registry"
-msgstr ""
+msgstr "Register"
 
 #. translators: %s: AI tool name
 #: admin/partials/euaiactready-admin-ai-tools.php:286
 #, php-format
 msgid "Show %s in frontend notice"
-msgstr ""
+msgstr "%s im Hinweis im Frontend anzeigen"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:295
 msgid "This tool has no Article 50 disclosure requirement but can still be disclosed voluntarily."
-msgstr ""
+msgstr "Für dieses Tool besteht keine Offenlegungspflicht nach Artikel 50, es kann aber freiwillig offengelegt werden."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:310
 msgid "Manually Declare an AI Tool"
-msgstr ""
+msgstr "Ein KI-Tool manuell angeben"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:312
 msgid "The plugins listed below are active on your site but were not recognised by the registry. Most of them are not AI tools - they simply have not been reviewed yet. Do not mark a plugin unless you know it actually uses AI."
-msgstr ""
+msgstr "Die unten aufgeführten Plugins sind auf Ihrer Website aktiv, wurden aber nicht im Register gefunden. Die meisten davon sind keine KI-Tools - sie wurden nur noch nicht geprüft. Markieren Sie ein Plugin nur, wenn Sie wissen, dass es tatsächlich KI verwendet."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:318
 msgid "Possible AI tools detected:"
-msgstr ""
+msgstr "Mögliche KI-Tools erkannt:"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:319
 msgid "Some plugins below have names or descriptions that suggest they may use AI (highlighted with a badge). Review them carefully and mark any that do."
-msgstr ""
+msgstr "Bei einigen der folgenden Plugins deuten Name oder Beschreibung auf den Einsatz von KI hin (mit einem Badge hervorgehoben). Prüfen Sie diese sorgfältig und markieren Sie alle, die KI verwenden."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:325
 msgid "How to use this section:"
-msgstr ""
+msgstr "So verwenden Sie diesen Bereich:"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:326
 msgid "If you recognise a plugin that uses AI, choose the correct category from its dropdown, then click \"Mark as AI\". Leave the rest - they are just plugins not yet in our database."
-msgstr ""
+msgstr "Wenn Sie ein Plugin erkennen, das KI verwendet, wählen Sie im Auswahlfeld die passende Kategorie und klicken Sie auf „Als KI markieren“. Lassen Sie die übrigen unverändert - sie sind lediglich noch nicht in unserer Datenbank."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:331
 msgid "All active plugins are already in the registry. No unknown plugins to declare."
-msgstr ""
+msgstr "Alle aktiven Plugins sind bereits im Register. Es müssen keine unbekannten Plugins angegeben werden."
 
 #: admin/partials/euaiactready-admin-ai-tools.php:336
 msgid "Plugin"
-msgstr ""
+msgstr "Plugin"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:338
 msgid "Action"
-msgstr ""
+msgstr "Aktion"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:348
 msgid "Name or description suggests this plugin may use AI"
-msgstr ""
+msgstr "Name oder Beschreibung deuten darauf hin, dass dieses Plugin KI verwenden könnte"
 
 #: admin/partials/euaiactready-admin-ai-tools.php:349
 msgid "Possibly AI"
-msgstr ""
+msgstr "Möglicherweise KI"
 
 #. translators: %s: website name
 #: admin/partials/report.php:91
 #, php-format
 msgid "EU AI Act Compliance Report - %s"
-msgstr ""
+msgstr "Compliance-Bericht zum EU AI Act - %s"
 
 #: admin/partials/report.php:147
 msgid "Print / Save PDF"
-msgstr ""
+msgstr "Drucken / Als PDF speichern"
 
 #: admin/partials/report.php:149
 msgid "EU AI Act Compliance Report"
-msgstr ""
+msgstr "Compliance-Bericht zum EU AI Act"
 
 #: admin/partials/report.php:156
 msgid "This report summarises the AI transparency and compliance measures active on this site as of the date shown above. It covers the readiness score, registered AI systems, self-assessment answers, and AI literacy obligations under the EU AI Act. It is provided for informational purposes and does not constitute legal advice."
-msgstr ""
+msgstr "Dieser Bericht fasst die Maßnahmen zur KI-Transparenz und Compliance zusammen, die auf dieser Website zum oben genannten Datum aktiv sind. Er umfasst den Bereitschaftswert, die erfassten KI-Systeme, die Antworten der Selbstbewertung und die Pflichten zur KI-Kompetenz nach dem EU AI Act. Er dient nur der Information und stellt keine Rechtsberatung dar."
 
 #: admin/partials/report.php:159
 msgid "Readiness Score"
-msgstr ""
+msgstr "Bereitschaftswert"
 
 #: admin/partials/report.php:167
 msgid "Score based on completed transparency obligations."
-msgstr ""
+msgstr "Wert auf Grundlage der erfüllten Transparenzpflichten."
 
 #: admin/partials/report.php:186
 msgid "AI Content Statistics"
-msgstr ""
+msgstr "Statistik zu KI-Inhalten"
 
 #: admin/partials/report.php:190
 msgid "AI Systems registered"
-msgstr ""
+msgstr "Erfasste KI-Systeme"
 
 #: admin/partials/report.php:194
 msgid "AI content items"
-msgstr ""
+msgstr "KI-Inhalte"
 
 #: admin/partials/report.php:198
 msgid "AI images"
-msgstr ""
+msgstr "KI-Bilder"
 
 #: admin/partials/report.php:202
 msgid "Disclosure Notices"
-msgstr ""
+msgstr "Offenlegungshinweise"
 
 #: admin/partials/report.php:206
 msgid "Notice"
-msgstr ""
+msgstr "Hinweis"
 
 #: admin/partials/report.php:214
 #: admin/partials/report.php:220
 #: admin/partials/report.php:226
 #: admin/partials/report.php:232
 msgid "&#10003; Enabled"
-msgstr ""
+msgstr "&#10003; Aktiviert"
 
 #: admin/partials/report.php:214
 #: admin/partials/report.php:220
 #: admin/partials/report.php:226
 #: admin/partials/report.php:232
 msgid "&#10007; Disabled"
-msgstr ""
+msgstr "&#10007; Deaktiviert"
 
 #: admin/partials/report.php:224
 msgid "Media / Image Labels"
-msgstr ""
+msgstr "Medien-/Bildkennzeichnungen"
 
 #: admin/partials/report.php:239
 msgid "Registered AI Systems"
-msgstr ""
+msgstr "Erfasste KI-Systeme"
 
 #: admin/partials/report.php:243
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #: admin/partials/report.php:245
 msgid "Article"
-msgstr ""
+msgstr "Artikel"
 
 #: admin/partials/report.php:265
 msgid "Question"
-msgstr ""
+msgstr "Frage"
 
 #: admin/partials/report.php:266
 msgid "Answer"
-msgstr ""
+msgstr "Antwort"
 
 #: admin/partials/report.php:291
 msgid "Applicable obligations:"
-msgstr ""
+msgstr "Geltende Pflichten:"
 
 #: admin/partials/report.php:305
 msgid "Assessment not yet completed."
-msgstr ""
+msgstr "Bewertung noch nicht abgeschlossen."
 
 #: admin/partials/report.php:308
 msgid "AI Literacy Checklist (Article 4)"
-msgstr ""
+msgstr "Checkliste zur KI-Kompetenz (Artikel 4)"
 
 #: admin/partials/report.php:321
 msgid "Next Steps"
-msgstr ""
+msgstr "Nächste Schritte"
 
 #: admin/partials/report.php:322
 msgid "The following obligations have not yet been addressed. Completing these will improve your readiness score:"
-msgstr ""
+msgstr "Die folgenden Pflichten wurden noch nicht bearbeitet. Wenn Sie diese erfüllen, verbessert sich Ihr Bereitschaftswert:"
 
 #: admin/partials/report.php:335
 msgid "Generated by"
-msgstr ""
+msgstr "Erstellt von"
 
 #: admin/partials/report.php:337
 msgid "This report is for informational purposes only and does not constitute legal advice or guarantee compliance with the EU AI Act."
-msgstr ""
+msgstr "Dieser Bericht dient nur der Information. Er stellt keine Rechtsberatung dar und garantiert nicht die Einhaltung des EU AI Act."
 
 #: admin/partials/settings.php:159
 msgid "RSS &amp; Feeds"
-msgstr ""
+msgstr "RSS &amp; Feeds"
 
 #: admin/partials/settings.php:160
 #: admin/partials/settings.php:833
 msgid "Shortcode"
-msgstr ""
+msgstr "Shortcode"
 
 #: admin/partials/settings.php:277
 msgid "Content Types"
-msgstr ""
+msgstr "Inhaltstypen"
 
 #: admin/partials/settings.php:278
 msgid "Select which post types should have the AI Content Disclosure meta box, list column, and bulk actions."
-msgstr ""
+msgstr "Wählen Sie aus, für welche Inhaltstypen die Box „KI-Inhalts-Offenlegung“, die Listenspalte und die Massenaktionen verfügbar sein sollen."
 
 #: admin/partials/settings.php:288
 msgid "Enabled Post Types"
-msgstr ""
+msgstr "Aktivierte Inhaltstypen"
 
 #: admin/partials/settings.php:291
 msgid "No public post types found."
-msgstr ""
+msgstr "Keine öffentlichen Inhaltstypen gefunden."
 
 #: admin/partials/settings.php:308
 msgid "Posts and pages are enabled by default. Custom post types from installed themes and plugins appear here once activated."
-msgstr ""
+msgstr "Beiträge und Seiten sind standardmäßig aktiviert. Benutzerdefinierte Inhaltstypen aus installierten Themes und Plugins erscheinen hier, sobald diese aktiviert sind."
 
 #: admin/partials/settings.php:413
 msgid "Label Featured Images"
-msgstr ""
+msgstr "Beitragsbilder kennzeichnen"
 
 #: admin/partials/settings.php:417
 msgid "Also add the AI label to a post's featured image, not just images inside the content."
-msgstr ""
+msgstr "Das KI-Label auch dem Beitragsbild hinzufügen, nicht nur den Bildern im Inhalt."
 
 #: admin/partials/settings.php:490
 msgid "Where the badge sits on an image. Elements with a background image are set separately below."
-msgstr ""
+msgstr "Wo das Badge auf einem Bild sitzt. Elemente mit Hintergrundbild werden unten separat eingestellt."
 
 #: admin/partials/settings.php:649
 msgid "Auto-detect (Recommended)"
-msgstr ""
+msgstr "Automatisch erkennen (empfohlen)"
 
 #: admin/partials/settings.php:650
 msgid "Specific Platforms"
-msgstr ""
+msgstr "Bestimmte Plattformen"
 
 #: admin/partials/settings.php:666
 msgid "Custom / Other"
-msgstr ""
+msgstr "Benutzerdefiniert / Andere"
 
 #: admin/partials/settings.php:669
 msgid "Auto-detect probes for all supported platforms automatically. Select a specific platform only if auto-detect gives incorrect results."
-msgstr ""
+msgstr "Die automatische Erkennung prüft alle unterstützten Plattformen selbstständig. Wählen Sie nur dann eine bestimmte Plattform, wenn die automatische Erkennung falsche Ergebnisse liefert."
 
 #: admin/partials/settings.php:791
 msgid "RSS & Feed Disclosure"
-msgstr ""
+msgstr "Offenlegung in RSS und Feeds"
 
 #: admin/partials/settings.php:792
 msgid "Append a plain-text AI disclosure note to RSS feed content and titles for posts marked as AI-generated."
-msgstr ""
+msgstr "Einen KI-Offenlegungshinweis als reinen Text an RSS-Feed-Inhalte und -Titel von Beiträgen anhängen, die als KI-generiert markiert sind."
 
 #: admin/partials/settings.php:796
 msgid "When enabled, a plain-text disclosure line is appended to the RSS content and excerpt for any post marked as AI-generated. Feed readers and aggregators will see the disclosure alongside the article."
-msgstr ""
+msgstr "Wenn aktiviert, wird bei jedem als KI-generiert markierten Beitrag eine Offenlegungszeile als reiner Text an RSS-Inhalt und -Auszug angehängt. Feedreader und Aggregatoren zeigen die Offenlegung zusammen mit dem Artikel an."
 
 #: admin/partials/settings.php:798
 msgid "RSS disclosures are independent of the global transparency toggle and are controlled solely by the settings below."
-msgstr ""
+msgstr "Die Offenlegung in RSS-Feeds ist unabhängig vom globalen Transparenzschalter und wird ausschließlich über die folgenden Einstellungen gesteuert."
 
 #: admin/partials/settings.php:805
 msgid "Enable RSS Disclosure"
-msgstr ""
+msgstr "Offenlegung in RSS aktivieren"
 
 #: admin/partials/settings.php:809
 msgid "Append a plain-text \"- AI Disclosure: …\" line to RSS feed content and excerpts for AI-marked posts."
-msgstr ""
+msgstr "Bei als KI markierten Beiträgen eine Textzeile „- KI-Offenlegung: …“ an RSS-Inhalt und -Auszug anhängen."
 
 #: admin/partials/settings.php:815
 msgid "Prefix Feed Titles"
-msgstr ""
+msgstr "Feed-Titel mit Präfix versehen"
 
 #: admin/partials/settings.php:819
 msgid "Add [AI Content] before the post title in RSS feeds for AI-marked posts."
-msgstr ""
+msgstr "Bei als KI markierten Beiträgen [KI-Inhalte] vor den Beitragstitel in RSS-Feeds setzen."
 
 #: admin/partials/settings.php:834
 msgid "Use the [eu_ai_disclosure] shortcode to place an AI disclosure notice anywhere - inside posts, pages, widgets, or block templates."
-msgstr ""
+msgstr "Mit dem Shortcode [eu_ai_disclosure] können Sie einen KI-Offenlegungshinweis an beliebiger Stelle platzieren - in Beiträgen, Seiten, Widgets oder Block-Vorlagen."
 
 #: admin/partials/settings.php:836
 msgid "Basic Usage"
-msgstr ""
+msgstr "Grundlegende Verwendung"
 
 #: admin/partials/settings.php:839
 msgid "Content notice"
-msgstr ""
+msgstr "Hinweis zu Inhalten"
 
 #: admin/partials/settings.php:842
 msgid "Displays the default content notice using your saved style and message from Content Transparency settings."
-msgstr ""
+msgstr "Zeigt den Standardhinweis für Inhalte mit dem Stil und der Meldung an, die Sie in den Einstellungen zur Inhalts-Transparenz gespeichert haben."
 
 #: admin/partials/settings.php:846
 msgid "Image notice"
-msgstr ""
+msgstr "Hinweis zu Bildern"
 
 #: admin/partials/settings.php:849
 msgid "Displays an AI-generated image disclosure notice."
-msgstr ""
+msgstr "Zeigt einen Offenlegungshinweis für ein KI-generiertes Bild an."
 
 #: admin/partials/settings.php:853
 msgid "Chatbot notice"
-msgstr ""
+msgstr "Hinweis zum Chatbot"
 
 #: admin/partials/settings.php:856
 msgid "Displays an AI chatbot disclosure notice using your saved chatbot style and message."
-msgstr ""
+msgstr "Zeigt einen Offenlegungshinweis für einen KI-Chatbot mit dem gespeicherten Chatbot-Stil und der gespeicherten Meldung an."
 
 #: admin/partials/settings.php:861
 msgid "Optional Attributes"
-msgstr ""
+msgstr "Optionale Attribute"
 
 #: admin/partials/settings.php:868
 msgid "Override the notice style for this instance. Accepted values:"
-msgstr ""
+msgstr "Den Hinweisstil für diese Instanz überschreiben. Zulässige Werte:"
 
 #: admin/partials/settings.php:877
 msgid "Override the notice text for this instance only. Omit to use the saved message."
-msgstr ""
+msgstr "Den Hinweistext nur für diese Instanz überschreiben. Ohne Angabe wird die gespeicherte Meldung verwendet."
 
 #: admin/partials/settings.php:882
 msgid "Combined Example"
-msgstr ""
+msgstr "Kombiniertes Beispiel"
 
 #: admin/partials/settings.php:886
 msgid "The shortcode always renders regardless of whether the global transparency toggle is on or off. Placing the shortcode is an explicit editorial decision."
-msgstr ""
+msgstr "Der Shortcode wird immer ausgegeben, unabhängig davon, ob der globale Transparenzschalter ein- oder ausgeschaltet ist. Das Platzieren des Shortcodes ist eine bewusste redaktionelle Entscheidung."
 
 #. translators: %d is the HTTP response code
 #: includes/ai-tools/class-euaiactready-ai-tools-registry.php:80
 #, php-format
 msgid "Registry fetch returned HTTP %d."
-msgstr ""
+msgstr "Der Abruf des Registers ergab HTTP %d."
 
 #: includes/ai-tools/class-euaiactready-ai-tools-registry.php:90
 msgid "Registry response is not valid JSON."
-msgstr ""
+msgstr "Die Antwort des Registers ist kein gültiges JSON."
 
 #: includes/ai-tools/class-euaiactready-ai-tools-registry.php:99
 msgid "Registry JSON does not contain a tools array."
-msgstr ""
+msgstr "Das JSON des Registers enthält keine Liste von Tools."
 
 #. translators: AI literacy checklist item
 #: includes/class-euaiactready-ai-literacy.php:35
 msgid "Staff and contributors are aware of which AI tools are used on this site"
-msgstr ""
+msgstr "Personal und Mitwirkende wissen, welche KI-Tools auf dieser Website eingesetzt werden"
 
 #. translators: AI literacy checklist item
 #: includes/class-euaiactready-ai-literacy.php:40
 msgid "An internal AI usage policy has been documented"
-msgstr ""
+msgstr "Eine interne Richtlinie zur Nutzung von KI wurde dokumentiert"
 
 #. translators: AI literacy checklist item
 #: includes/class-euaiactready-ai-literacy.php:45
 msgid "Team members who use AI tools have completed relevant AI literacy training"
-msgstr ""
+msgstr "Teammitglieder, die KI-Tools nutzen, haben eine entsprechende Schulung zur KI-Kompetenz absolviert"
 
 #. translators: AI literacy checklist item
 #: includes/class-euaiactready-ai-literacy.php:50
 msgid "A schedule is in place to review and update AI tool usage and policies"
-msgstr ""
+msgstr "Es gibt einen Zeitplan, um den Einsatz von KI-Tools und die Richtlinien zu überprüfen und zu aktualisieren"
 
 #. translators: AI literacy checklist item
 #: includes/class-euaiactready-ai-literacy.php:55
 msgid "Site visitors are informed about AI-generated content and AI systems used"
-msgstr ""
+msgstr "Besucher der Website werden über KI-generierte Inhalte und eingesetzte KI-Systeme informiert"
 
 #: includes/class-euaiactready-assessment.php:34
 msgid "Does your site use AI chatbots or virtual assistants that interact with visitors?"
-msgstr ""
+msgstr "Verwendet Ihre Website KI-Chatbots oder virtuelle Assistenten, die mit Besuchern interagieren?"
 
 #: includes/class-euaiactready-assessment.php:35
 msgid "Examples: Tidio, Intercom, Drift, Tawk.to, custom chat widgets"
-msgstr ""
+msgstr "Beispiele: Tidio, Intercom, Drift, Tawk.to, eigene Chat-Widgets"
 
 #: includes/class-euaiactready-assessment.php:37
 msgid "Enable Chatbot Transparency and configure your chatbot platform in Settings."
-msgstr ""
+msgstr "Aktivieren Sie die Chatbot-Transparenz und konfigurieren Sie Ihre Chatbot-Plattform in den Einstellungen."
 
 #: includes/class-euaiactready-assessment.php:42
 msgid "Does your site publish content generated or substantially assisted by AI tools?"
-msgstr ""
+msgstr "Veröffentlicht Ihre Website Inhalte, die mit KI-Tools erstellt oder wesentlich unterstützt wurden?"
 
 #: includes/class-euaiactready-assessment.php:43
 msgid "Examples: blog posts written with ChatGPT, product descriptions from Jasper, AI-assisted copy"
-msgstr ""
+msgstr "Beispiele: mit ChatGPT geschriebene Blogbeiträge, Produktbeschreibungen von Jasper, KI-gestützte Texte"
 
 #: includes/class-euaiactready-assessment.php:45
 msgid "Enable Content Transparency and mark AI-generated posts with the disclosure meta box."
-msgstr ""
+msgstr "Aktivieren Sie die Inhalts-Transparenz und markieren Sie KI-generierte Beiträge über die Offenlegungsbox."
 
 #: includes/class-euaiactready-assessment.php:50
 msgid "Does your site use AI-generated images, illustrations, or media?"
-msgstr ""
+msgstr "Verwendet Ihre Website KI-generierte Bilder, Illustrationen oder Medien?"
 
 #: includes/class-euaiactready-assessment.php:51
 msgid "Examples: images from DALL-E, Midjourney, Stable Diffusion, Adobe Firefly"
-msgstr ""
+msgstr "Beispiele: Bilder von DALL-E, Midjourney, Stable Diffusion, Adobe Firefly"
 
 #: includes/class-euaiactready-assessment.php:53
 msgid "Enable Media Transparency and scan or manually mark AI-generated images."
-msgstr ""
+msgstr "Aktivieren Sie die Medientransparenz und scannen oder markieren Sie KI-generierte Bilder manuell."
 
 #: includes/class-euaiactready-assessment.php:58
 msgid "Does your site use AI for personalisation, recommendations, or audience targeting?"
-msgstr ""
+msgstr "Verwendet Ihre Website KI zur Personalisierung, für Empfehlungen oder zur Zielgruppenansprache?"
 
 #: includes/class-euaiactready-assessment.php:59
 msgid "Examples: product recommendations, content personalisation, behavioural targeting"
-msgstr ""
+msgstr "Beispiele: Produktempfehlungen, Personalisierung von Inhalten, verhaltensbasiertes Targeting"
 
 #: includes/class-euaiactready-assessment.php:61
 msgid "Declare personalisation AI tools in the AI Systems registry and enable the disclosure notice."
-msgstr ""
+msgstr "Geben Sie KI-Tools zur Personalisierung im Register der KI-Systeme an und aktivieren Sie den Offenlegungshinweis."
 
 #: includes/class-euaiactready-assessment.php:66
 msgid "Does your site use AI translation tools to serve content in multiple languages?"
-msgstr ""
+msgstr "Verwendet Ihre Website KI-Übersetzungstools, um Inhalte in mehreren Sprachen bereitzustellen?"
 
 #: includes/class-euaiactready-assessment.php:67
 msgid "Examples: DeepL, Google Translate, Weglot AI, WPML AI"
-msgstr ""
+msgstr "Beispiele: DeepL, Google Translate, Weglot AI, WPML AI"
 
 #: includes/class-euaiactready-assessment.php:69
 msgid "Declare translation AI tools in the AI Systems registry and consider adding a notice."
-msgstr ""
+msgstr "Geben Sie KI-Übersetzungstools im Register der KI-Systeme an und ziehen Sie einen Hinweis in Betracht."
 
 #: includes/class-euaiactready-assessment.php:74
 msgid "Does your site generate or host synthetic audio, video, or deepfake-style content?"
-msgstr ""
+msgstr "Erzeugt oder hostet Ihre Website synthetische Audio- oder Videoinhalte oder Deepfake-ähnliche Inhalte?"
 
 #: includes/class-euaiactready-assessment.php:75
 msgid "Examples: AI voiceovers, AI-generated video, cloned voices, digital avatars"
-msgstr ""
+msgstr "Beispiele: KI-Vertonungen, KI-generierte Videos, geklonte Stimmen, digitale Avatare"
 
 #: includes/class-euaiactready-assessment.php:77
 msgid "Label synthetic audio/video content clearly. Add an explicit disclosure to affected pages."
-msgstr ""
+msgstr "Kennzeichnen Sie synthetische Audio- und Videoinhalte deutlich. Fügen Sie den betroffenen Seiten eine ausdrückliche Offenlegung hinzu."
 
 #: includes/class-euaiactready-post-meta-box.php:84
 #: includes/class-euaiactready-post-meta-box.php:282
 msgid "No AI used"
-msgstr ""
+msgstr "Keine KI verwendet"
 
 #: includes/class-euaiactready-post-meta-box.php:85
 #: includes/class-euaiactready-post-meta-box.php:267
 msgid "AI-assisted content"
-msgstr ""
+msgstr "KI-unterstützter Inhalt"
 
 #: includes/class-euaiactready-post-meta-box.php:86
 #: includes/class-euaiactready-post-meta-box.php:272
 msgid "AI-generated content"
-msgstr ""
-
-#: includes/class-euaiactready-post-meta-box.php:87
-msgid "AI-generated, human reviewed (exempt from labeling under Article 50(4))"
-msgstr ""
+msgstr "KI-generierter Inhalt"
 
 #: includes/class-euaiactready-post-meta-box.php:143
 msgid "Select the AI disclosure level for this content."
-msgstr ""
+msgstr "Wählen Sie die KI-Offenlegungsstufe für diesen Inhalt."
 
 #: includes/class-euaiactready-post-meta-box.php:268
 msgid "AI-assisted"
-msgstr ""
+msgstr "KI-unterstützt"
 
 #: includes/class-euaiactready-post-meta-box.php:277
 msgid "AI-generated, human reviewed"
-msgstr ""
+msgstr "KI-generiert, von Menschen geprüft"
 
 #: includes/class-euaiactready-post-meta-box.php:278
 msgid "AI (reviewed)"
-msgstr ""
+msgstr "KI (geprüft)"
 
 #: includes/class-euaiactready-readiness.php:114
 msgid "Good"
-msgstr ""
+msgstr "Gut"
 
 #: includes/class-euaiactready-readiness.php:115
 msgid "Needs attention"
-msgstr ""
+msgstr "Verbesserungsbedarf"
 
 #: includes/class-euaiactready-readiness.php:116
 msgid "Action required"
-msgstr ""
+msgstr "Handlungsbedarf"
 
 #: includes/class-euaiactready-readiness.php:151
 msgid "You have AI systems registered but the disclosure notice is turned off - your visitors cannot see them"
-msgstr ""
+msgstr "Sie haben KI-Systeme erfasst, aber der Offenlegungshinweis ist deaktiviert - Ihre Besucher können sie nicht sehen"
 
 #: includes/class-euaiactready-readiness.php:153
 msgid "AI Systems disclosure notice is disabled - enable it and mark at least one tool to show to visitors"
-msgstr ""
+msgstr "Der Offenlegungshinweis zu KI-Systemen ist deaktiviert - aktivieren Sie ihn und markieren Sie mindestens ein Tool zur Anzeige für Besucher"
 
 #: includes/class-euaiactready-readiness.php:155
 msgid "AI Systems notice is enabled but no tools are set to show to visitors"
-msgstr ""
+msgstr "Der Hinweis zu KI-Systemen ist aktiviert, aber es ist kein Tool zur Anzeige für Besucher ausgewählt"
 
 #: includes/class-euaiactready-readiness.php:157
 msgid "AI Systems disclosure notice is enabled and at least one tool is disclosed to visitors"
-msgstr ""
+msgstr "Der Offenlegungshinweis zu KI-Systemen ist aktiviert und mindestens ein Tool wird Besuchern offengelegt"
 
 #: includes/class-euaiactready-readiness.php:165
 #: includes/class-euaiactready-readiness.php:257
 msgid "Go to AI Systems"
-msgstr ""
+msgstr "Zu den KI-Systemen"
 
 #: includes/class-euaiactready-readiness.php:199
 msgid "Content transparency is enabled and at least one post is marked as AI-generated"
-msgstr ""
+msgstr "Die Inhalts-Transparenz ist aktiviert und mindestens ein Beitrag ist als KI-generiert markiert"
 
 #: includes/class-euaiactready-readiness.php:202
 #: includes/class-euaiactready-readiness.php:220
 #: includes/class-euaiactready-readiness.php:239
 msgid "Go to Settings"
-msgstr ""
+msgstr "Zu den Einstellungen"
 
 #: includes/class-euaiactready-readiness.php:217
 msgid "Media transparency is enabled (AI-generated images are flagged)"
-msgstr ""
+msgstr "Die Medientransparenz ist aktiviert (KI-generierte Bilder werden markiert)"
 
 #: includes/class-euaiactready-readiness.php:236
 msgid "Chatbot transparency is enabled and a chatbot platform is configured"
-msgstr ""
+msgstr "Die Chatbot-Transparenz ist aktiviert und eine Chatbot-Plattform ist konfiguriert"
 
 #: includes/class-euaiactready-readiness.php:254
 msgid "At least one AI tool has been detected or declared on this site"
-msgstr ""
+msgstr "Mindestens ein KI-Tool wurde auf dieser Website erkannt oder angegeben"
 
 #: includes/class-euaiactready-readiness.php:272
 msgid "Article 4 obligations not yet started - complete the assessment and AI literacy checklist"
-msgstr ""
+msgstr "Pflichten nach Artikel 4 noch nicht begonnen - schließen Sie die Bewertung und die Checkliste zur KI-Kompetenz ab"
 
 #: includes/class-euaiactready-readiness.php:274
 msgid "Compliance assessment not yet completed - complete all questions in the Assessment wizard"
-msgstr ""
+msgstr "Compliance-Bewertung noch nicht abgeschlossen - beantworten Sie alle Fragen im Bewertungsassistenten"
 
 #: includes/class-euaiactready-readiness.php:276
 msgid "AI literacy checklist not yet complete - review the Article 4 obligations checklist"
-msgstr ""
+msgstr "Checkliste zur KI-Kompetenz noch nicht abgeschlossen - prüfen Sie die Checkliste zu den Pflichten nach Artikel 4"
 
 #: includes/class-euaiactready-readiness.php:278
 msgid "Article 4 obligations addressed - assessment complete and AI literacy checklist done"
-msgstr ""
+msgstr "Pflichten nach Artikel 4 bearbeitet - Bewertung abgeschlossen und Checkliste zur KI-Kompetenz erledigt"
 
 #: includes/class-euaiactready-readiness.php:290
 msgid "Go to Assessment"
-msgstr ""
+msgstr "Zur Bewertung"
 
 #: includes/class-euaiactready-readiness.php:290
 msgid "Go to AI Literacy"
-msgstr ""
+msgstr "Zur KI-Kompetenz"
+
+#: admin/class-euaiactready-admin.php:146
+msgid "Information updated successfully!"
+msgstr "Informationen erfolgreich aktualisiert!"
+
+#: admin/class-euaiactready-admin.php:147
+msgid "Error updating information."
+msgstr "Fehler beim Aktualisieren der Informationen."
+
+#: admin/class-euaiactready-admin.php:148
+msgid "Scanning..."
+msgstr "Wird gescannt..."
+
+#: admin/class-euaiactready-admin.php:150
+msgid "COMPLETE"
+msgstr "ABGESCHLOSSEN"
+
+#: admin/class-euaiactready-admin.php:151
+msgid "Starting scan..."
+msgstr "Scan wird gestartet..."
+
+#: admin/class-euaiactready-admin.php:152
+msgid "Initiating scan..."
+msgstr "Scan wird eingeleitet..."
+
+#. translators: 1: Batch number, 2: Number of AI images found in it.
+#: admin/class-euaiactready-admin.php:154
+#, php-format
+msgid "Chunk %1$d: AI images found: %2$d"
+msgstr "Block %1$d: Gefundene KI-Bilder: %2$d"
+
+#. translators: %d: Batch number.
+#: admin/class-euaiactready-admin.php:156
+#, php-format
+msgid "Chunk %d: No AI images found"
+msgstr "Block %d: Keine KI-Bilder gefunden"
+
+#: admin/class-euaiactready-admin.php:157
+msgid "Unknown error"
+msgstr "Unbekannter Fehler"
+
+#: admin/class-euaiactready-admin.php:158
+msgid "Network error"
+msgstr "Netzwerkfehler"
+
+#. translators: %s: Error details.
+#: admin/class-euaiactready-admin.php:160
+#, php-format
+msgid "Network error: %s"
+msgstr "Netzwerkfehler: %s"
+
+#. translators: %s: Error details.
+#: admin/class-euaiactready-admin.php:162
+#, php-format
+msgid "Error: %s"
+msgstr "Fehler: %s"
+
+#: admin/class-euaiactready-admin.php:164
+msgid "Scan Again"
+msgstr "Erneut scannen"
+
+#: admin/class-euaiactready-admin.php:165
+msgid "Scan Now"
+msgstr "Jetzt scannen"
+
+#. translators: 1: Number of images scanned, 2: Number of AI images found.
+#: admin/class-euaiactready-admin.php:167
+#, php-format
+msgid "Scan complete. Images scanned: %1$d. AI images found: %2$d."
+msgstr "Scan abgeschlossen. Gescannte Bilder: %1$d. Gefundene KI-Bilder: %2$d."
+
+#. translators: 1: Items processed, 2: Total items, 3: Percentage.
+#: admin/class-euaiactready-admin.php:169
+#, php-format
+msgid "Processing... %1$d/%2$d items (%3$d%%)"
+msgstr "Wird verarbeitet... %1$d/%2$d Elemente (%3$d%%)"
+
+#: admin/class-euaiactready-admin.php:170
+msgid "Refresh Page"
+msgstr "Seite neu laden"
+
+#. translators: %d: Number of AI images found.
+#: admin/class-euaiactready-admin.php:172
+#, php-format
+msgid "AI images found: %d"
+msgstr "Gefundene KI-Bilder: %d"
+
+#: admin/class-euaiactready-admin.php:173
+msgid "Refresh to see updated results."
+msgstr "Laden Sie die Seite neu, um die aktualisierten Ergebnisse zu sehen."
+
+#: admin/class-euaiactready-admin.php:174
+msgid "No AI images detected."
+msgstr "Keine KI-Bilder erkannt."
+
+#: admin/class-euaiactready-admin.php:175
+msgid "Your media library appears to be AI-free!"
+msgstr "Ihre Mediathek scheint frei von KI zu sein!"
+
+#: admin/class-euaiactready-admin.php:177
+msgid "Search content:"
+msgstr "Inhalte durchsuchen:"
+
+#: admin/class-euaiactready-admin.php:178
+msgid "Search images:"
+msgstr "Bilder durchsuchen:"
+
+#. translators: _MENU_ is replaced with a number selector. Keep it as it is.
+#: admin/class-euaiactready-admin.php:180
+msgid "Show _MENU_ items per page"
+msgstr "_MENU_ Elemente pro Seite anzeigen"
+
+#. translators: Keep _START_, _END_ and _TOTAL_ as they are.
+#: admin/class-euaiactready-admin.php:182
+msgid "Showing _START_ to _END_ of _TOTAL_ AI content items"
+msgstr "_START_ bis _END_ von _TOTAL_ KI-Inhalten"
+
+#. translators: Keep _START_, _END_ and _TOTAL_ as they are.
+#: admin/class-euaiactready-admin.php:184
+msgid "Showing _START_ to _END_ of _TOTAL_ AI images"
+msgstr "_START_ bis _END_ von _TOTAL_ KI-Bildern"
+
+#: admin/class-euaiactready-admin.php:185
+msgid "No AI content items found"
+msgstr "Keine KI-Inhalte gefunden"
+
+#: admin/class-euaiactready-admin.php:186
+msgid "No AI images found"
+msgstr "Keine KI-Bilder gefunden"
+
+#. translators: Keep _MAX_ as it is.
+#: admin/class-euaiactready-admin.php:188
+msgid "(filtered from _MAX_ total items)"
+msgstr "(gefiltert aus insgesamt _MAX_ Elementen)"
+
+#. translators: Keep _MAX_ as it is.
+#: admin/class-euaiactready-admin.php:190
+msgid "(filtered from _MAX_ total images)"
+msgstr "(gefiltert aus insgesamt _MAX_ Bildern)"
+
+#: admin/class-euaiactready-admin.php:191
+msgid "No matching content found"
+msgstr "Keine passenden Inhalte gefunden"
+
+#: admin/class-euaiactready-admin.php:192
+msgid "No matching images found"
+msgstr "Keine passenden Bilder gefunden"
+
+#: admin/class-euaiactready-admin.php:193
+msgid "First"
+msgstr "Erste"
+
+#: admin/class-euaiactready-admin.php:194
+msgid "Last"
+msgstr "Letzte"
+
+#: admin/class-euaiactready-admin.php:196
+msgid "Previous"
+msgstr "Zurück"
+
+#: admin/class-euaiactready-admin.php:197
+msgid ": Activate to sort"
+msgstr ": Zum Sortieren aktivieren"
+
+#: admin/class-euaiactready-admin.php:198
+msgid ": Activate to invert sorting"
+msgstr ": Zum Umkehren der Sortierung aktivieren"
+
+#: admin/class-euaiactready-admin.php:199
+msgid ": Activate to remove sorting"
+msgstr ": Zum Aufheben der Sortierung aktivieren"
+
+#: admin/class-euaiactready-admin.php:201
+msgid "Failed to update AI status."
+msgstr "Der KI-Status konnte nicht aktualisiert werden."
+
+#: admin/class-euaiactready-admin.php:202
+msgid "Are you sure you want to unmark this image as AI-generated?"
+msgstr "Möchten Sie die Markierung dieses Bildes als KI-generiert wirklich aufheben?"
+
+#: admin/class-euaiactready-admin.php:203
+msgid "Failed to unmark image."
+msgstr "Die Markierung des Bildes konnte nicht aufgehoben werden."
+
+#: admin/class-euaiactready-admin.php:205
+msgid "Are you sure you want to mark this image as AI-generated?"
+msgstr "Möchten Sie dieses Bild wirklich als KI-generiert markieren?"
+
+#: admin/class-euaiactready-admin.php:206
+msgid "Failed to mark image as AI."
+msgstr "Das Bild konnte nicht als KI markiert werden."
+
+#: admin/class-euaiactready-admin.php:207
+msgid "Are you sure you want to include this image in future AI scans?"
+msgstr "Möchten Sie dieses Bild wirklich in zukünftige KI-Scans aufnehmen?"
+
+#: admin/class-euaiactready-admin.php:208
+msgid "Restoring..."
+msgstr "Wird wiederhergestellt..."
+
+#: admin/class-euaiactready-admin.php:209
+msgid "Error occurred"
+msgstr "Ein Fehler ist aufgetreten"
+
+#: admin/class-euaiactready-admin.php:211
+msgid "Please select an action."
+msgstr "Bitte wählen Sie eine Aktion aus."
+
+#: admin/class-euaiactready-admin.php:212
+msgid "Please select items to apply action."
+msgstr "Bitte wählen Sie Elemente aus, auf die die Aktion angewendet werden soll."
+
+#. translators: 1: Name of the bulk action, 2: Number of selected items.
+#: admin/class-euaiactready-admin.php:214
+#, php-format
+msgid "Apply \"%1$s\" to the selected items (%2$d)?"
+msgstr "„%1$s“ auf die ausgewählten Elemente anwenden (%2$d)?"
+
+#: admin/class-euaiactready-admin.php:215
+msgid "Applying..."
+msgstr "Wird angewendet..."
+
+#: admin/class-euaiactready-admin.php:216
+msgid "Action failed"
+msgstr "Aktion fehlgeschlagen"
+
+#: admin/partials/settings.php:441
+msgid "Label Background Images (Elementor)"
+msgstr "Hintergrundbilder kennzeichnen (Elementor)"
+
+#: admin/partials/settings.php:445
+msgid "Also label AI-generated images used as backgrounds in Elementor, such as container backgrounds and the images in a Slides widget. The badge is placed inside the element, which makes that element a positioning context."
+msgstr "Auch KI-generierte Bilder kennzeichnen, die in Elementor als Hintergrund verwendet werden, etwa Container-Hintergründe und die Bilder in einem Slides-Widget. Das Badge wird innerhalb des Elements platziert, wodurch dieses Element zum Bezugspunkt für die Positionierung wird."
+
+#: includes/class-euaiactready-ai-tools.php:315
+msgid "AI Tools disclosure"
+msgstr "Offenlegung zu KI-Tools"
+
+#: includes/class-euaiactready-ai-tools.php:316
+msgid "Close"
+msgstr "Schließen"
+
+#: includes/class-euaiactready-media-transparency.php:182
+msgid "AI (embedded metadata)"
+msgstr "KI (eingebettete Metadaten)"
+
+#. translators: %d: Confidence percentage.
+#: includes/class-euaiactready-media-transparency.php:388
+#, php-format
+msgid "Scan complete: %d%% confidence. Your manual AI mark was kept. To remove it, untick \"Mark as AI-Generated\" and save."
+msgstr "Scan abgeschlossen: %d%% Konfidenz. Ihre manuelle KI-Markierung wurde beibehalten. Zum Entfernen deaktivieren Sie „Als KI-generiert markieren“ und speichern Sie."
+
+#: includes/class-euaiactready-media-transparency.php:440
+msgid "Embedded AI metadata"
+msgstr "Eingebettete KI-Metadaten"
+
+#: includes/class-euaiactready.php:175
+msgid "AI-Generated Image:"
+msgstr "KI-generiertes Bild:"

@@ -28,20 +28,7 @@ $euaiactready_notice_style = get_option( Euaiactready_AI_Tools::OPTION_NOTICE_ST
 $euaiactready_detected_at  = $euaiactready_detector->get_detected_at();
 
 // Category labels.
-$euaiactready_category_labels = array(
-	'content'         => __( 'Content AI', 'eu-ai-act-ready' ),
-	'seo'             => __( 'SEO AI', 'eu-ai-act-ready' ),
-	'image'           => __( 'Image AI', 'eu-ai-act-ready' ),
-	'chatbot'         => __( 'Chatbot', 'eu-ai-act-ready' ),
-	'media'           => __( 'Video / Media AI', 'eu-ai-act-ready' ),
-	'translation'     => __( 'Translation AI', 'eu-ai-act-ready' ),
-	'search'          => __( 'AI Search', 'eu-ai-act-ready' ),
-	'personalisation' => __( 'Personalisation AI', 'eu-ai-act-ready' ),
-	'commerce'        => __( 'Commerce AI', 'eu-ai-act-ready' ),
-	'security'        => __( 'Security AI', 'eu-ai-act-ready' ),
-	'voice'           => __( 'Voice AI', 'eu-ai-act-ready' ),
-	'other'           => __( 'Other', 'eu-ai-act-ready' ),
-);
+$euaiactready_category_labels = Euaiactready_AI_Tools::euaiactready_get_category_labels();
 
 $euaiactready_notice_enabled = (bool) get_option( Euaiactready_AI_Tools::OPTION_ENABLED, true );
 
@@ -217,7 +204,7 @@ $euaiactready_possibly_ai_slugs = array_flip( array_column( $euaiactready_possib
 				<p>
 					<?php esc_html_e( 'No AI tools detected on this site yet.', 'eu-ai-act-ready' ); ?>
 					<?php if ( 'never' === $euaiactready_meta['status'] ) : ?>
-						<?php esc_html_e( 'Click "Refresh Registry" above to download the tool list and run the first scan.', 'eu-ai-act-ready' ); ?>
+						<?php esc_html_e( 'Click "Sync AI Systems" above to download the tool list and run the first scan.', 'eu-ai-act-ready' ); ?>
 					<?php else : ?>
 						<?php esc_html_e( 'This means none of your installed plugins match the registry. You can manually declare tools below.', 'eu-ai-act-ready' ); ?>
 					<?php endif; ?>
