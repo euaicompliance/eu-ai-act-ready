@@ -1047,7 +1047,7 @@ msgid "No AI tools detected on this site yet."
 msgstr ""
 
 #: admin/partials/euaiactready-admin-ai-tools.php:220
-msgid "Click \"Refresh Registry\" above to download the tool list and run the first scan."
+msgid "Click \"Sync AI Systems\" above to download the tool list and run the first scan."
 msgstr ""
 
 #: admin/partials/euaiactready-admin-ai-tools.php:222
@@ -1312,7 +1312,7 @@ msgid "Mark as AI:"
 msgstr ""
 
 #: admin/partials/settings.php:207
-msgid "Look for the \"EU AI Act Ready\" box in the sidebar (or use Quick Edit) and check \"Mark as AI-Generated\"."
+msgid "In the \"AI Content Disclosure\" box in the sidebar (or the \"AI Content\" field in Quick Edit), choose any level except \"No AI used\"."
 msgstr ""
 
 #: admin/partials/settings.php:208
@@ -1491,7 +1491,7 @@ msgid "Manual Control:"
 msgstr ""
 
 #: admin/partials/settings.php:391
-msgid "Use the \"AI Meta Box\" when editing an image to manually mark/unmark if detection is incorrect."
+msgid "Use the \"AI Generation Info\" box when editing an image to manually mark/unmark if detection is incorrect."
 msgstr ""
 
 #: admin/partials/settings.php:392
@@ -2255,10 +2255,6 @@ msgstr ""
 msgid "AI in model field"
 msgstr ""
 
-#: includes/class-euaiactready-media-transparency.php:389
-msgid "C2PA AI verification"
-msgstr ""
-
 #: includes/class-euaiactready-media-transparency.php:390
 msgid "IPTC AI source tag"
 msgstr ""
@@ -2326,16 +2322,12 @@ msgstr ""
 msgid "AI Software"
 msgstr ""
 
-#: includes/class-euaiactready-media-transparency.php:887
-msgid "C2PA Verified AI"
-msgstr ""
-
 #: includes/class-euaiactready-media-transparency.php:888
-msgid "IPTC Verified AI"
+msgid "AI (IPTC metadata)"
 msgstr ""
 
 #: includes/class-euaiactready-media-transparency.php:889
-msgid "C2PA Sidecar Verified AI"
+msgid "AI (C2PA sidecar file)"
 msgstr ""
 
 #: includes/class-euaiactready-media-transparency.php:1212
@@ -2500,10 +2492,6 @@ msgstr ""
 msgid "AI-generated content"
 msgstr ""
 
-#: includes/class-euaiactready-post-meta-box.php:87
-msgid "AI-generated, human reviewed (exempt from labeling under Article 50(4))"
-msgstr ""
-
 #: includes/class-euaiactready-post-meta-box.php:119
 #: includes/class-euaiactready-post-meta-box.php:147
 msgid "AI Content Disclosure"
@@ -2652,4 +2640,263 @@ msgstr ""
 
 #: includes/class-euaiactready-shortcode.php:104
 msgid "This image was generated using AI."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:146
+msgid "Information updated successfully!"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:147
+msgid "Error updating information."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:148
+msgid "Scanning..."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:150
+msgid "COMPLETE"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:151
+msgid "Starting scan..."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:152
+msgid "Initiating scan..."
+msgstr ""
+
+#. translators: 1: Batch number, 2: Number of AI images found in it.
+#: admin/class-euaiactready-admin.php:154
+#, php-format
+msgid "Chunk %1$d: AI images found: %2$d"
+msgstr ""
+
+#. translators: %d: Batch number.
+#: admin/class-euaiactready-admin.php:156
+#, php-format
+msgid "Chunk %d: No AI images found"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:157
+msgid "Unknown error"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:158
+msgid "Network error"
+msgstr ""
+
+#. translators: %s: Error details.
+#: admin/class-euaiactready-admin.php:160
+#, php-format
+msgid "Network error: %s"
+msgstr ""
+
+#. translators: %s: Error details.
+#: admin/class-euaiactready-admin.php:162
+#, php-format
+msgid "Error: %s"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:164
+msgid "Scan Again"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:165
+msgid "Scan Now"
+msgstr ""
+
+#. translators: 1: Number of images scanned, 2: Number of AI images found.
+#: admin/class-euaiactready-admin.php:167
+#, php-format
+msgid "Scan complete. Images scanned: %1$d. AI images found: %2$d."
+msgstr ""
+
+#. translators: 1: Items processed, 2: Total items, 3: Percentage.
+#: admin/class-euaiactready-admin.php:169
+#, php-format
+msgid "Processing... %1$d/%2$d items (%3$d%%)"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:170
+msgid "Refresh Page"
+msgstr ""
+
+#. translators: %d: Number of AI images found.
+#: admin/class-euaiactready-admin.php:172
+#, php-format
+msgid "AI images found: %d"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:173
+msgid "Refresh to see updated results."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:174
+msgid "No AI images detected."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:175
+msgid "Your media library appears to be AI-free!"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:177
+msgid "Search content:"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:178
+msgid "Search images:"
+msgstr ""
+
+#. translators: _MENU_ is replaced with a number selector. Keep it as it is.
+#: admin/class-euaiactready-admin.php:180
+msgid "Show _MENU_ items per page"
+msgstr ""
+
+#. translators: Keep _START_, _END_ and _TOTAL_ as they are.
+#: admin/class-euaiactready-admin.php:182
+msgid "Showing _START_ to _END_ of _TOTAL_ AI content items"
+msgstr ""
+
+#. translators: Keep _START_, _END_ and _TOTAL_ as they are.
+#: admin/class-euaiactready-admin.php:184
+msgid "Showing _START_ to _END_ of _TOTAL_ AI images"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:185
+msgid "No AI content items found"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:186
+msgid "No AI images found"
+msgstr ""
+
+#. translators: Keep _MAX_ as it is.
+#: admin/class-euaiactready-admin.php:188
+msgid "(filtered from _MAX_ total items)"
+msgstr ""
+
+#. translators: Keep _MAX_ as it is.
+#: admin/class-euaiactready-admin.php:190
+msgid "(filtered from _MAX_ total images)"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:191
+msgid "No matching content found"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:192
+msgid "No matching images found"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:193
+msgid "First"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:194
+msgid "Last"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:196
+msgid "Previous"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:197
+msgid ": Activate to sort"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:198
+msgid ": Activate to invert sorting"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:199
+msgid ": Activate to remove sorting"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:201
+msgid "Failed to update AI status."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:202
+msgid "Are you sure you want to unmark this image as AI-generated?"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:203
+msgid "Failed to unmark image."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:205
+msgid "Are you sure you want to mark this image as AI-generated?"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:206
+msgid "Failed to mark image as AI."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:207
+msgid "Are you sure you want to include this image in future AI scans?"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:208
+msgid "Restoring..."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:209
+msgid "Error occurred"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:211
+msgid "Please select an action."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:212
+msgid "Please select items to apply action."
+msgstr ""
+
+#. translators: 1: Name of the bulk action, 2: Number of selected items.
+#: admin/class-euaiactready-admin.php:214
+#, php-format
+msgid "Apply \"%1$s\" to the selected items (%2$d)?"
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:215
+msgid "Applying..."
+msgstr ""
+
+#: admin/class-euaiactready-admin.php:216
+msgid "Action failed"
+msgstr ""
+
+#: admin/partials/settings.php:441
+msgid "Label Background Images (Elementor)"
+msgstr ""
+
+#: admin/partials/settings.php:445
+msgid "Also label AI-generated images used as backgrounds in Elementor, such as container backgrounds and the images in a Slides widget. The badge is placed inside the element, which makes that element a positioning context."
+msgstr ""
+
+#: includes/class-euaiactready-ai-tools.php:315
+msgid "AI Tools disclosure"
+msgstr ""
+
+#: includes/class-euaiactready-ai-tools.php:316
+msgid "Close"
+msgstr ""
+
+#: includes/class-euaiactready-media-transparency.php:182
+msgid "AI (embedded metadata)"
+msgstr ""
+
+#. translators: %d: Confidence percentage.
+#: includes/class-euaiactready-media-transparency.php:388
+#, php-format
+msgid "Scan complete: %d%% confidence. Your manual AI mark was kept. To remove it, untick \"Mark as AI-Generated\" and save."
+msgstr ""
+
+#: includes/class-euaiactready-media-transparency.php:440
+msgid "Embedded AI metadata"
+msgstr ""
+
+#: includes/class-euaiactready.php:175
+msgid "AI-Generated Image:"
 msgstr ""

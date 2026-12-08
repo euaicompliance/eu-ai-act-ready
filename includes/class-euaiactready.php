@@ -171,6 +171,10 @@ class EUAIACTREADY {
 			EUAIACTREADY_VERSION
 		);
 
+		// Quotes and backslashes are removed so the text cannot leave the CSS string.
+		$print_prefix = str_replace( array( '"', '\\', "\n", "\r" ), '', wp_strip_all_tags( __( 'AI-Generated Image:', 'eu-ai-act-ready' ) ) );
+		wp_add_inline_style( 'eu-ai-act-ready-frontend', ':root{--euaiactready-print-prefix:"' . $print_prefix . ' "}' );
+
 		wp_enqueue_script(
 			'eu-ai-act-ready-frontend',
 			EUAIACTREADY_PLUGIN_URL . 'build/assets/eu-ai-act-ready.js',

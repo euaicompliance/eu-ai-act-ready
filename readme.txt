@@ -2,9 +2,9 @@
 Contributors: aicompliance
 Tags: eu ai act, article 50, ai transparency, ai compliance, ai disclosure
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,6 +165,20 @@ All plugin settings and AI content markers remain stored in the database. Reacti
 
 
 == Changelog ==
+
+= 2.2.6 =
+* Fixed: If you marked an image as AI yourself, re-checking it no longer removes your mark.
+* Fixed: We now catch more AI images, including large photos that WordPress resizes on upload.
+* Fixed: A damaged image can no longer cause a critical error when you upload or scan it.
+* Fixed: Unmarking content now works on every page of the list, and you stay where you were.
+* Fixed: The numbers on the AI Images page now update straight away.
+* Fixed: In some themes, the dark background behind the AI popup didn't cover the whole screen.
+* Fixed: The German translation is now complete, with several wording mistakes corrected.
+* Fixed: Corrected some instructions that mentioned the wrong buttons or boxes.
+* Fixed: The compliance report now shows readable category names.
+* Changed: Image details no longer say "Verified", because the plugin reads this information but can't confirm it's true.
+* Changed: The "human reviewed" option no longer says the content doesn't need a label. The notice on your site stays the same.
+* Compatibility: Tested up to WordPress 7.2
 
 = 2.2.5 =
 * Fixed: Centred images stay centred and their AI label stays on the image instead of drifting to the edge of the column.

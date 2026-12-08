@@ -11,6 +11,10 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 ( function ( $ ) {
 	'use strict';
 
+	const i18n =
+		( typeof euaiactreadyAjax !== 'undefined' && euaiactreadyAjax.i18n ) ||
+		{};
+
 	// ========================================
 	// 1. STATE VARIABLES
 	// ========================================
@@ -57,8 +61,12 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 				'<span class="admin-transparency-modal-close">&times;</span>' +
 				'<h3>' +
 				getAiIcon( 20, '#667eea' ) +
-				' AI Disclosure</h3>' +
-				'<p id="admin-transparency-modal-message">This content includes AI-generated text.</p>' +
+				' ' +
+				escapeHtml( i18n.aiDisclosure ) +
+				'</h3>' +
+				'<p id="admin-transparency-modal-message">' +
+				escapeHtml( i18n.contentNotice ) +
+				'</p>' +
 				'</div>' +
 				'</div>';
 			$( 'body' ).append( transparencyModalHtml );
@@ -76,8 +84,12 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 				'<span class="admin-chatbot-modal-close">&times;</span>' +
 				'<h3>' +
 				getAiIcon( 20, '#667eea' ) +
-				' AI Disclosure</h3>' +
-				'<p id="admin-chatbot-modal-message">This chat uses AI assistance.</p>' +
+				' ' +
+				escapeHtml( i18n.aiDisclosure ) +
+				'</h3>' +
+				'<p id="admin-chatbot-modal-message">' +
+				escapeHtml( i18n.chatbotNotice ) +
+				'</p>' +
 				'</div>' +
 				'</div>';
 			$( 'body' ).append( modalHtml );
@@ -98,7 +110,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 				const message =
 					$( '#notice_message' ).val() ||
-					'This content includes AI-generated text.';
+					i18n.contentNotice;
 				$( '#admin-transparency-modal-message' ).text( message );
 				$( '#admin-transparency-preview-modal' ).fadeIn( 300 );
 			}
@@ -133,7 +145,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 			const message =
 				$( '#chatbot_notice_message' ).val() ||
-				'This chat uses AI assistance.';
+				i18n.chatbotNotice;
 			$( '#admin-chatbot-modal-message' ).text( message );
 			$( '#admin-chatbot-preview-modal' ).fadeIn( 300 );
 		} );
@@ -220,7 +232,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		}
 
 		function autoSaveResults() {
-			updateMessage( 'Updating information from last scan...' );
+			updateMessage( i18n.updatingLastScan );
 
 			$.post( euaiactreadyAjax.ajax_url, {
 				action: 'euaiactready_flush_bulk_scan_buffer',
@@ -228,36 +240,24 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			} )
 				.done( function ( response ) {
 					if ( response && response.success ) {
-						updateMessage( 'Information updated successfully!' );
+						updateMessage( i18n.updateSucceeded );
 						setTimeout( function () {
 							toggleModal( false );
-							showNotice(
-								'success',
-								euaiactreadyAjax.i18n.scanSaved ||
-									'Saved scan progress.'
-							);
+							showNotice( 'success', i18n.scanSaved );
 						}, 1000 );
 					} else {
-						updateMessage( 'Error updating information.' );
+						updateMessage( i18n.updateFailed );
 						setTimeout( function () {
 							toggleModal( false );
-							showNotice(
-								'error',
-								euaiactreadyAjax.i18n.errorOccurred ||
-									'An error occurred. Please try again.'
-							);
+							showNotice( 'error', i18n.errorOccurred );
 						}, 1500 );
 					}
 				} )
 				.fail( function () {
-					updateMessage( 'Error updating information.' );
+					updateMessage( i18n.updateFailed );
 					setTimeout( function () {
 						toggleModal( false );
-						showNotice(
-							'error',
-							euaiactreadyAjax.i18n.errorOccurred ||
-								'An error occurred. Please try again.'
-						);
+						showNotice( 'error', i18n.errorOccurred );
 					}, 1500 );
 				} );
 		}
@@ -334,7 +334,8 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 		// Disable button and add loading spinner.
 		$btn.prop( 'disabled', true ).html(
-			'<span class="dashicons dashicons-update-alt scan-button-icon"></span>Scanning...'
+			'<span class="dashicons dashicons-update-alt scan-button-icon"></span>' +
+				escapeHtml( i18n.scanning )
 		);
 
 		// Show warning notice.
@@ -350,7 +351,9 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		// Show and clear log container.
 		$container.slideDown();
 		$log.html( '' );
-		$( '.live-indicator' ).show().text( '● SCANNING' );
+		$( '.live-indicator' )
+			.show()
+			.text( '● ' + i18n.liveScanning );
 
 		// Add progress bar.
 		$( '#scan-progress-wrapper' ).html(
@@ -358,11 +361,13 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 				'<div class="scan-progress-bar">' +
 				'<div class="scan-progress-fill"></div>' +
 				'</div>' +
-				'<div class="scan-progress-text">Starting scan...</div>' +
+				'<div class="scan-progress-text">' +
+				escapeHtml( i18n.scanStarting ) +
+				'</div>' +
 				'</div>'
 		);
 
-		addLogEntry( 'info', 'Initiating scan...' );
+		addLogEntry( 'info', i18n.scanInitiating );
 		processChunk( 0, $btn );
 	}
 
@@ -394,18 +399,16 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 					if ( data.found_in_chunk > 0 ) {
 						addLogEntry(
 							'detection',
-							'Chunk ' +
-								( chunkNumber + 1 ) +
-								': Found ' +
-								data.found_in_chunk +
-								' AI images'
+							formatString(
+								i18n.chunkFound,
+								chunkNumber + 1,
+								data.found_in_chunk
+							)
 						);
 					} else {
 						addLogEntry(
 							'info',
-							'Chunk ' +
-								( chunkNumber + 1 ) +
-								': No AI images found'
+							formatString( i18n.chunkNone, chunkNumber + 1 )
 						);
 					}
 
@@ -416,13 +419,16 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 					}
 				} else {
 					handleScanError(
-						response.data ? response.data.message : 'Unknown error',
+						response.data ? response.data.message : i18n.unknownError,
 						$btn
 					);
 				}
 			},
 			error( xhr, status, error ) {
-				handleScanError( 'Network error: ' + error, $btn );
+				handleScanError(
+					formatString( i18n.networkErrorDetails, error ),
+					$btn
+				);
 			},
 		} );
 	}
@@ -443,25 +449,28 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 		$( '.live-indicator' )
 			.html(
-				'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="scan-complete-icon"><path d="M20 6L9 17L4 12" stroke="#388e3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>COMPLETE'
+				'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="scan-complete-icon"><path d="M20 6L9 17L4 12" stroke="#388e3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+				escapeHtml( i18n.liveComplete )
 			)
 			.addClass( 'scan-complete' );
 		$( '.scan-progress-fill' ).css( 'width', '100%' ).text( '100%' );
 		$( '.scan-progress-text' ).html(
-			'Scan complete! <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="scan-success-icon"><circle cx="12" cy="12" r="10" stroke="#4CAF50" stroke-width="2" fill="none"/><path d="M8 12L11 15L16 9" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+			escapeHtml( i18n.scanComplete ) +
+				' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="scan-success-icon"><circle cx="12" cy="12" r="10" stroke="#4CAF50" stroke-width="2" fill="none"/><path d="M8 12L11 15L16 9" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 		);
 
 		$btn.prop( 'disabled', false ).html(
-			'<span class="dashicons dashicons-update scan-refresh-icon"></span>Scan Again'
+			'<span class="dashicons dashicons-update scan-refresh-icon"></span>' +
+				escapeHtml( i18n.scanAgain )
 		);
 
 		addLogEntry(
 			'complete',
-			'Scan Complete! Scanned ' +
-				data.total_scanned +
-				' images. Found ' +
-				data.total_found +
-				' AI images.'
+			formatString(
+				i18n.scanSummary,
+				data.total_scanned,
+				data.total_found
+			)
 		);
 
 		showResultsNotice( data.total_found );
@@ -478,8 +487,8 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		$( '.scan-warning-notice' ).slideUp();
 
 		$( '.live-indicator' ).hide();
-		$btn.prop( 'disabled', false ).text( 'Scan Now' );
-		addLogEntry( 'error', 'Error: ' + message );
+		$btn.prop( 'disabled', false ).text( i18n.scanNow );
+		addLogEntry( 'error', formatString( i18n.errorDetails, message ) );
 	}
 
 	/**
@@ -516,13 +525,12 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 				.css( 'width', displayProgress + '%' )
 				.text( displayProgress + '%' );
 			$( '.scan-progress-text' ).text(
-				'Processing... ' +
-					displayProcessed +
-					'/' +
-					total +
-					' items (' +
-					displayProgress +
-					'%)'
+				formatString(
+					i18n.scanProgress,
+					displayProcessed,
+					total,
+					displayProgress
+				)
 			);
 		}, 50 );
 	}
@@ -535,18 +543,27 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 	function showResultsNotice( total ) {
 		if ( $( '.live-results-notice' ).length === 0 ) {
 			const refreshBtn =
-				'<button type="button" class="button button-secondary scan-refresh-button">Refresh Page</button>';
+				'<button type="button" class="button button-secondary scan-refresh-button">' +
+				escapeHtml( i18n.refreshPage ) +
+				'</button>';
+			const type = total > 0 ? 'success' : 'info';
+			const title =
+				total > 0
+					? formatString( i18n.resultsFound, total )
+					: i18n.resultsNone;
+			const hint =
+				total > 0 ? i18n.resultsFoundHint : i18n.resultsNoneHint;
 
 			const notice =
-				total > 0
-					? '<div class="notice notice-success live-results-notice"><p><strong>Found ' +
-					  total +
-					  ' AI images!</strong> Refresh to see updated results. ' +
-					  refreshBtn +
-					  '</p></div>'
-					: '<div class="notice notice-info live-results-notice"><p><strong>No AI images detected.</strong> Your media library appears to be AI-free! ' +
-					  refreshBtn +
-					  '</p></div>';
+				'<div class="notice notice-' +
+				type +
+				' live-results-notice"><p><strong>' +
+				escapeHtml( title ) +
+				'</strong> ' +
+				escapeHtml( hint ) +
+				' ' +
+				refreshBtn +
+				'</p></div>';
 
 			$( '.euaiactready-stats' ).before( notice );
 
@@ -586,12 +603,66 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 	// ========================================
 
 	/**
+	 * Translated table controls.
+	 *
+	 * @param {string} type 'content' or 'images'.
+	 * @return {Object} DataTables language options.
+	 */
+	function tableLanguage( type ) {
+		const isContent = 'content' === type;
+		const paginate = {
+			first: i18n.tableFirst,
+			last: i18n.tableLast,
+			next: i18n.tableNext,
+			previous: i18n.tablePrevious,
+		};
+
+		return {
+			search: isContent ? i18n.tableSearchContent : i18n.tableSearchImages,
+			lengthMenu: i18n.tableLengthMenu,
+			info: isContent ? i18n.tableInfoContent : i18n.tableInfoImages,
+			infoEmpty: isContent
+				? i18n.tableEmptyContent
+				: i18n.tableEmptyImages,
+			infoFiltered: isContent
+				? i18n.tableFilteredItems
+				: i18n.tableFilteredImages,
+			zeroRecords: isContent
+				? i18n.tableNoMatchContent
+				: i18n.tableNoMatchImages,
+			paginate,
+			aria: {
+				orderable: i18n.tableSort,
+				orderableReverse: i18n.tableSortReverse,
+				orderableRemove: i18n.tableSortRemove,
+				paginate,
+			},
+		};
+	}
+
+	/**
 	 * Initialize all DataTables
 	 */
 	function initializeDataTables() {
 		initializeAIContentTable();
 		initializeAIImagesTable();
 		initializeUnmarkedTable();
+	}
+
+	/**
+	 * Remove a row through its DataTable so paging and totals stay correct.
+	 *
+	 * @param tableSelector The table the row belongs to.
+	 * @param row           The row element.
+	 */
+	function removeTableRow( tableSelector, row ) {
+		const table = $( tableSelector ).DataTable();
+		table.row( row ).remove().draw( false );
+
+		// Reload to show the empty state.
+		if ( ! table.rows().count() ) {
+			location.reload();
+		}
 	}
 
 	/**
@@ -602,20 +673,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			$( '#euaiactready-content-table' ).DataTable( {
 				order: [ [ 5, 'desc' ] ],
 				pageLength: 10,
-				language: {
-					search: 'Search content:',
-					lengthMenu: 'Show _MENU_ items per page',
-					info: 'Showing _START_ to _END_ of _TOTAL_ AI content items',
-					infoEmpty: 'No AI content items found',
-					infoFiltered: '(filtered from _MAX_ total items)',
-					zeroRecords: 'No matching content found',
-					paginate: {
-						first: 'First',
-						last: 'Last',
-						next: 'Next',
-						previous: 'Previous',
-					},
-				},
+				language: tableLanguage( 'content' ),
 				columnDefs: [
 					{ orderable: false, targets: 0 },
 					{ type: 'html-num-fmt', targets: 5, className: 'dt-left' },
@@ -632,20 +690,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			$( '#euaiactready-images-table' ).DataTable( {
 				order: [ [ 5, 'desc' ] ],
 				pageLength: 10,
-				language: {
-					search: 'Search images:',
-					lengthMenu: 'Show _MENU_ items per page',
-					info: 'Showing _START_ to _END_ of _TOTAL_ AI images',
-					infoEmpty: 'No AI images found',
-					infoFiltered: '(filtered from _MAX_ total images)',
-					zeroRecords: 'No matching images found',
-					paginate: {
-						first: 'First',
-						last: 'Last',
-						next: 'Next',
-						previous: 'Previous',
-					},
-				},
+				language: tableLanguage( 'images' ),
 				columnDefs: [ { orderable: false, targets: [ 0, 1 ] } ],
 			} );
 		}
@@ -665,20 +710,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 					{ width: '40px', targets: 0 },
 					{ width: '80px', targets: 1 },
 				],
-				language: {
-					search: 'Search images:',
-					lengthMenu: 'Show _MENU_ items per page',
-					info: 'Showing _START_ to _END_ of _TOTAL_ AI images',
-					infoEmpty: 'No AI images found',
-					infoFiltered: '(filtered from _MAX_ total images)',
-					zeroRecords: 'No matching images found',
-					paginate: {
-						first: 'First',
-						last: 'Last',
-						next: 'Next',
-						previous: 'Previous',
-					},
-				},
+				language: tableLanguage( 'images' ),
 			} );
 		}
 	}
@@ -727,7 +759,11 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 	 */
 	function setupContentEventHandlers() {
 		// Unmark AI content.
-		$( '.euaiactready-unmark-content' ).on( 'click', handleUnmarkContent );
+		$( document ).on(
+			'click',
+			'.euaiactready-unmark-content',
+			handleUnmarkContent
+		);
 
 		// Toggle AI status.
 		$( document ).on( 'click', '.ai-toggle-status', handleToggleAIStatus );
@@ -740,11 +776,11 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		const button = $( this );
 		const postId = button.data( 'post-id' );
 
-		if ( ! confirm( euaiactreadyAjax.i18n.confirmUnmark ) ) {
+		if ( ! confirm( i18n.confirmUnmark ) ) {
 			return;
 		}
 
-		button.prop( 'disabled', true ).text( euaiactreadyAjax.i18n.unmarking );
+		button.prop( 'disabled', true ).text( i18n.unmarking );
 
 		$.ajax( {
 			url: euaiactreadyAjax.ajax_url,
@@ -757,29 +793,23 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			success( response ) {
 				if ( response.success ) {
 					button.closest( 'tr' ).fadeOut( 400, function () {
-						$( this ).remove();
-						const remainingRows = $(
-							'#manual-content-container tbody tr'
-						).length;
-						if ( remainingRows === 0 ) {
-							location.reload();
-						}
+						removeTableRow( '#euaiactready-content-table', this );
 					} );
 				} else {
 					alert(
 						response.data.message ||
-							euaiactreadyAjax.i18n.unmarkFailed
+							i18n.unmarkFailed
 					);
 					button
 						.prop( 'disabled', false )
-						.text( euaiactreadyAjax.i18n.unmark );
+						.text( i18n.unmark );
 				}
 			},
 			error() {
-				alert( euaiactreadyAjax.i18n.errorOccurred );
+				alert( i18n.errorOccurred );
 				button
 					.prop( 'disabled', false )
-					.text( euaiactreadyAjax.i18n.unmark );
+					.text( i18n.unmark );
 			},
 		} );
 	}
@@ -813,13 +843,13 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 					location.reload();
 				} else {
 					alert(
-						response.data.message || 'Failed to update AI status.'
+						response.data.message || i18n.toggleFailed
 					);
 					$link.removeClass( 'is-loading' );
 				}
 			},
 			error() {
-				alert( 'An error occurred. Please try again.' );
+				alert( i18n.errorOccurred );
 				$link.removeClass( 'is-loading' );
 			},
 		} );
@@ -862,15 +892,11 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		const button = $( this );
 		const attachmentId = button.data( 'attachment-id' );
 
-		if (
-			! confirm(
-				'Are you sure you want to unmark this image as AI-generated?'
-			)
-		) {
+		if ( ! confirm( i18n.confirmUnmarkImage ) ) {
 			return;
 		}
 
-		button.prop( 'disabled', true ).text( 'Unmarking...' );
+		button.prop( 'disabled', true ).text( i18n.unmarking );
 
 		$.ajax( {
 			url: euaiactreadyAjax.ajax_url,
@@ -883,11 +909,6 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			success( response ) {
 				if ( response.success ) {
 					button.closest( 'tr' ).fadeOut( 400, function () {
-						$( this ).remove();
-						const remainingRows = $(
-							'#ai-images-container tbody tr'
-						).length;
-
 						const currentTotal =
 							parseInt(
 								$( '.euaiactready-stats .stat-card' )
@@ -904,19 +925,16 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 						updateTabCount( 'detected', -1 );
 						updateTabCount( 'unmarked', 1 );
-
-						if ( remainingRows === 0 ) {
-							location.reload();
-						}
+						removeTableRow( '#euaiactready-images-table', this );
 					} );
 				} else {
-					alert( response.data.message || 'Failed to unmark image.' );
-					button.prop( 'disabled', false ).text( 'Unmark as AI' );
+					alert( response.data.message || i18n.unmarkImageFailed );
+					button.prop( 'disabled', false ).text( i18n.unmarkAsAi );
 				}
 			},
 			error() {
-				alert( 'An error occurred. Please try again.' );
-				button.prop( 'disabled', false ).text( 'Unmark as AI' );
+				alert( i18n.errorOccurred );
+				button.prop( 'disabled', false ).text( i18n.unmarkAsAi );
 			},
 		} );
 	}
@@ -931,11 +949,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		const button = $( this );
 		const attachmentId = button.data( 'attachment-id' );
 
-		if (
-			! confirm(
-				'Are you sure you want to mark this image as AI-generated?'
-			)
-		) {
+		if ( ! confirm( i18n.confirmMarkImage ) ) {
 			return;
 		}
 
@@ -952,21 +966,13 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			success( response ) {
 				if ( response.success ) {
 					button.closest( 'tr' ).fadeOut( 400, function () {
-						$( this ).remove();
-
 						updateTabCount( 'unmarked', -1 );
 						updateTabCount( 'detected', 1 );
-
-						const remainingRows = $(
-							'#ai-unmarked-table tbody tr'
-						).length;
-						if ( remainingRows === 0 ) {
-							location.reload();
-						}
+						removeTableRow( '#euaiactready-unmarked-table', this );
 					} );
 				} else {
 					alert(
-						response.data.message || 'Failed to mark image as AI.'
+						response.data.message || i18n.markImageFailed
 					);
 					button
 						.closest( '.row-actions' )
@@ -974,7 +980,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 				}
 			},
 			error() {
-				alert( 'An error occurred. Please try again.' );
+				alert( i18n.errorOccurred );
 				button.closest( '.row-actions' ).removeClass( 'is-loading' );
 			},
 		} );
@@ -988,12 +994,8 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		const id = btn.data( 'id' );
 		const nonce = btn.data( 'nonce' );
 
-		if (
-			confirm(
-				'Are you sure you want to include this image in future AI scans?'
-			)
-		) {
-			btn.prop( 'disabled', true ).text( 'Restoring...' );
+		if ( confirm( i18n.confirmRestore ) ) {
+			btn.prop( 'disabled', true ).text( i18n.restoring );
 
 			$.ajax( {
 				url: euaiactreadyAjax.ajax_url,
@@ -1005,28 +1007,19 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 				},
 				success( response ) {
 					if ( response.success ) {
-						const table = $( '#ai-unmarked-table' ).DataTable();
-						const row = btn.closest( 'tr' );
-
-						table.row( row ).remove().draw( false );
-
 						updateTabCount( 'unmarked', -1 );
-
-						if ( table.rows().count() === 0 ) {
-							location.reload();
-						}
-					} else {
-						alert( response.data.message || 'Error occurred' );
-						btn.prop( 'disabled', false ).text(
-							'Include in next Scan'
+						removeTableRow(
+							'#euaiactready-unmarked-table',
+							btn.closest( 'tr' )
 						);
+					} else {
+						alert( response.data.message || i18n.genericError );
+						btn.prop( 'disabled', false ).text( i18n.includeInScan );
 					}
 				},
 				error() {
-					alert( 'Network error' );
-					btn.prop( 'disabled', false ).text(
-						'Include in next Scan'
-					);
+					alert( i18n.networkError );
+					btn.prop( 'disabled', false ).text( i18n.includeInScan );
 				},
 			} );
 		}
@@ -1094,7 +1087,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			const action = $( selectId ).val();
 
 			if ( action === '-1' ) {
-				alert( 'Please select an action.' );
+				alert( i18n.selectAction );
 				return;
 			}
 
@@ -1106,25 +1099,21 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 			);
 
 			if ( ids.length === 0 ) {
-				alert( 'Please select items to apply action.' );
+				alert( i18n.selectItems );
 				return;
 			}
 
 			const actionText = $( selectId + ' option:selected' ).text();
 			if (
 				! confirm(
-					'Are you sure you want to ' +
-						actionText +
-						' ' +
-						ids.length +
-						' item(s)?'
+					formatString( i18n.confirmBulk, actionText, ids.length )
 				)
 			) {
 				return;
 			}
 
 			const $btn = $( this );
-			$btn.prop( 'disabled', true ).text( 'Applying...' );
+			$btn.prop( 'disabled', true ).text( i18n.applying );
 
 			$.ajax( {
 				url: euaiactreadyAjax.ajax_url,
@@ -1140,13 +1129,13 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 					if ( response.success ) {
 						location.reload();
 					} else {
-						alert( response.data.message || 'Action failed' );
-						$btn.prop( 'disabled', false ).text( 'Apply' );
+						alert( response.data.message || i18n.actionFailed );
+						$btn.prop( 'disabled', false ).text( i18n.apply );
 					}
 				},
 				error() {
-					alert( 'Network error' );
-					$btn.prop( 'disabled', false ).text( 'Apply' );
+					alert( i18n.networkError );
+					$btn.prop( 'disabled', false ).text( i18n.apply );
 				},
 			} );
 		} );
@@ -1226,7 +1215,7 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 	function updateChatbotPreview() {
 		const message =
 			$( '#chatbot_notice_message' ).val() ||
-			'This chat uses AI assistance.';
+			i18n.chatbotNotice;
 
 		$( '#chatbot-preview-banner .chatbot-preview-message' ).text(
 			message.substring( 0, 80 )
@@ -1243,6 +1232,38 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 	// ========================================
 	// 10. UTILITY FUNCTIONS
 	// ========================================
+
+	/**
+	 * Fill the %s, %d and numbered placeholders of a translated string.
+	 *
+	 * @param {string}    template Translated string.
+	 * @param {...*}      values   Replacement values in the original order.
+	 * @return {string} The filled string.
+	 */
+	function formatString( template, ...values ) {
+		let next = 0;
+
+		return String( template ).replace(
+			/%(?:(\d+)\$)?[sd]|%%/g,
+			function ( match, position ) {
+				if ( '%%' === match ) {
+					return '%';
+				}
+
+				return values[ position ? position - 1 : next++ ];
+			}
+		);
+	}
+
+	/**
+	 * Escape text before it is added to an HTML string.
+	 *
+	 * @param {string} text Plain text.
+	 * @return {string} Escaped text.
+	 */
+	function escapeHtml( text ) {
+		return $( '<div>' ).text( text ).html();
+	}
 
 	/**
 	 * Update tab count
@@ -1264,10 +1285,17 @@ import 'datatables.net-dt/css/dataTables.dataTables.css';
 		if ( $tab && $tab.length ) {
 			const $countSpan = $tab.find( '.count' );
 			const currentText = $countSpan.text().replace( /[()]/g, '' );
-			const currentCount = parseInt( currentText ) || 0;
+			const currentCount =
+				parseInt( currentText.replace( /\D/g, '' ), 10 ) || 0;
 			const newCount = currentCount + change;
 
-			$countSpan.text( '(' + newCount + ')' );
+			$countSpan.text(
+				'(' +
+					newCount.toLocaleString(
+						document.documentElement.lang || undefined
+					) +
+					')'
+			);
 		}
 	}
 

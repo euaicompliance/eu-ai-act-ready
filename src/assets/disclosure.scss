@@ -213,6 +213,12 @@ span.eu-ai-act-ready-badge {
     display: none; // Hidden by default
 }
 
+// Block themes cap and space the children of post content, which would shrink the backdrop.
+body .eu-ai-act-ready-modal {
+    max-width: none;
+    margin-block: 0;
+}
+
 /* Modal Content */
 .ai-modal-content {
     @include modal-content($container-lg);

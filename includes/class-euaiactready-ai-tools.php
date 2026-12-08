@@ -41,6 +41,28 @@ class Euaiactready_AI_Tools {
 	}
 
 	/**
+	 * Translated names of the tool categories.
+	 *
+	 * @return array
+	 */
+	public static function euaiactready_get_category_labels() {
+		return array(
+			'content'         => __( 'Content AI', 'eu-ai-act-ready' ),
+			'seo'             => __( 'SEO AI', 'eu-ai-act-ready' ),
+			'image'           => __( 'Image AI', 'eu-ai-act-ready' ),
+			'chatbot'         => __( 'Chatbot', 'eu-ai-act-ready' ),
+			'media'           => __( 'Video / Media AI', 'eu-ai-act-ready' ),
+			'translation'     => __( 'Translation AI', 'eu-ai-act-ready' ),
+			'search'          => __( 'AI Search', 'eu-ai-act-ready' ),
+			'personalisation' => __( 'Personalisation AI', 'eu-ai-act-ready' ),
+			'commerce'        => __( 'Commerce AI', 'eu-ai-act-ready' ),
+			'security'        => __( 'Security AI', 'eu-ai-act-ready' ),
+			'voice'           => __( 'Voice AI', 'eu-ai-act-ready' ),
+			'other'           => __( 'Other', 'eu-ai-act-ready' ),
+		);
+	}
+
+	/**
 	 * Return the registry instance (used by admin page).
 	 *
 	 * @return Euaiactready_AI_Tools_Registry
@@ -289,6 +311,10 @@ class Euaiactready_AI_Tools {
 				'tools'   => array_values( $visible_tools ),
 				'style'   => get_option( self::OPTION_NOTICE_STYLE, 'floating' ),
 				'message' => $this->euaiactready_build_notice_message( $visible_tools ),
+				'i18n'    => array(
+					'openModal' => __( 'AI Tools disclosure', 'eu-ai-act-ready' ),
+					'close'     => __( 'Close', 'eu-ai-act-ready' ),
+				),
 			)
 		);
 	}
