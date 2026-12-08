@@ -152,6 +152,40 @@ class EUAIACTREADY_Media_Transparency {
 	}
 
 	/**
+	 * Replace source labels that versions up to 2.2.5 saved as text.
+	 *
+	 * @param string $source Stored source label.
+	 * @return string
+	 */
+	private function euaiactready_normalize_source_label( $source ) {
+		// These claimed a verification that never happened.
+		$legacy = array(
+			'C2PA Verified AI'             => 'c2pa_verified_ai',
+			'C2PA-verifizierte KI'         => 'c2pa_verified_ai',
+			'IPTC Verified AI'             => 'iptc_verified_ai',
+			'IPTC-verifizierte KI'         => 'iptc_verified_ai',
+			'C2PA Sidecar Verified AI'     => 'c2pa_sidecar_verified_ai',
+			'C2PA-Sidecar-verifizierte KI' => 'c2pa_sidecar_verified_ai',
+		);
+
+		return isset( $legacy[ $source ] ) ? $this->euaiactready_get_special_source_labels()[ $legacy[ $source ] ] : $source;
+	}
+
+	/**
+	 * Labels for sources that are not named after an AI tool.
+	 *
+	 * @return array<string,string>
+	 */
+	private function euaiactready_get_special_source_labels() {
+		return array(
+			'ai_software'              => __( 'AI Software', 'eu-ai-act-ready' ),
+			'c2pa_verified_ai'         => __( 'AI (embedded metadata)', 'eu-ai-act-ready' ),
+			'iptc_verified_ai'         => __( 'AI (IPTC metadata)', 'eu-ai-act-ready' ),
+			'c2pa_sidecar_verified_ai' => __( 'AI (C2PA sidecar file)', 'eu-ai-act-ready' ),
+		);
+	}
+
+	/**
 	 * Get AI detection info (always runs detection, ignores flag).
 	 *
 	 * Used for admin display purposes.
@@ -193,7 +227,7 @@ class EUAIACTREADY_Media_Transparency {
 				'confidence' => $confidence,
 				'method'     => ! empty( $marked_method ) ? $marked_method : 'auto',
 				'indicators' => isset( $detection_info['indicators'] ) ? $detection_info['indicators'] : array(),
-				'source'     => isset( $detection_info['source'] ) ? $detection_info['source'] : '',
+				'source'     => isset( $detection_info['source'] ) ? $this->euaiactready_normalize_source_label( $detection_info['source'] ) : '',
 			);
 		}
 
@@ -254,7 +288,7 @@ class EUAIACTREADY_Media_Transparency {
 					'confidence' => isset( $detection_info['confidence'] ) ? (float) $detection_info['confidence'] : 0,
 					'method'     => 'auto',
 					'indicators' => isset( $detection_info['indicators'] ) ? $detection_info['indicators'] : array(),
-					'source'     => isset( $detection_info['source'] ) ? $detection_info['source'] : '',
+					'source'     => isset( $detection_info['source'] ) ? $this->euaiactready_normalize_source_label( $detection_info['source'] ) : '',
 				);
 			}
 
@@ -284,6 +318,17 @@ class EUAIACTREADY_Media_Transparency {
 	}
 
 	/**
+	 * Whether a person marked the attachment as AI-generated.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return bool
+	 */
+	private function euaiactready_is_manually_marked( $attachment_id ) {
+		return '1' === get_post_meta( $attachment_id, '_euaiactready_ai_generated', true )
+			&& 'manual' === get_post_meta( $attachment_id, '_euaiactready_ai_marked_method', true );
+	}
+
+	/**
 	 * Update attachment meta based on detection results.
 	 *
 	 * Centralized method to avoid duplication.
@@ -305,38 +350,44 @@ class EUAIACTREADY_Media_Transparency {
 		}
 
 		$confidence = $detection['confidence'];
+		$is_ai      = $confidence >= $threshold;
 
-		if ( $confidence >= $threshold ) {
-			// Auto-mark as AI if above threshold.
-			update_post_meta( $attachment_id, '_euaiactready_ai_generated', '1' );
-			update_post_meta( $attachment_id, '_euaiactready_ai_marked_method', 'auto' );
+		$is_manual = $this->euaiactready_is_manually_marked( $attachment_id );
 
-			// Store detection details.
-			if ( isset( $detection['indicators'] ) ) {
-				$detection_info = array(
-					'confidence' => $confidence,
-					'indicators' => $detection['indicators'],
-					'source'     => isset( $detection['source'] ) ? $detection['source'] : __( 'AI Detection', 'eu-ai-act-ready' ),
-				);
-				update_post_meta( $attachment_id, '_euaiactready_ai_detection_source', wp_json_encode( $detection_info ) );
-			}
-
-			return true;
-		} else {
-			// Below threshold - store detection info but mark as '0'.
-			update_post_meta( $attachment_id, '_euaiactready_ai_generated', '0' );
-			update_post_meta( $attachment_id, '_euaiactready_ai_marked_method', 'none' );
-
-			// Store detection details even if below threshold (for reference).
-			$detection_info = array(
-				'confidence' => $confidence,
-				'indicators' => isset( $detection['indicators'] ) ? $detection['indicators'] : array(),
-				'source'     => isset( $detection['source'] ) ? $detection['source'] : __( 'No AI detected', 'eu-ai-act-ready' ),
-			);
-			update_post_meta( $attachment_id, '_euaiactready_ai_detection_source', wp_json_encode( $detection_info ) );
-
-			return false;
+		// A scan records what it found, but only a person may change a manual mark.
+		if ( ! $is_manual ) {
+			update_post_meta( $attachment_id, '_euaiactready_ai_generated', $is_ai ? '1' : '0' );
+			update_post_meta( $attachment_id, '_euaiactready_ai_marked_method', $is_ai ? 'auto' : 'none' );
 		}
+
+		$default_source = $is_ai ? __( 'AI Detection', 'eu-ai-act-ready' ) : __( 'No AI detected', 'eu-ai-act-ready' );
+		$detection_info = array(
+			'confidence' => $confidence,
+			'indicators' => isset( $detection['indicators'] ) ? $detection['indicators'] : array(),
+			'source'     => isset( $detection['source'] ) ? $detection['source'] : $default_source,
+		);
+
+		if ( $is_manual && ! $is_ai ) {
+			$detection_info['manual_mark_kept'] = true;
+		}
+
+		update_post_meta( $attachment_id, '_euaiactready_ai_detection_source', wp_json_encode( $detection_info ) );
+
+		return $is_ai;
+	}
+
+	/**
+	 * Explains why a scan below the threshold left the image marked.
+	 *
+	 * @param float $confidence Scan confidence between 0 and 1.
+	 * @return string Unescaped message.
+	 */
+	private function euaiactready_get_kept_mark_message( $confidence ) {
+		return sprintf(
+			/* translators: %d: Confidence percentage. */
+			__( 'Scan complete: %d%% confidence. Your manual AI mark was kept. To remove it, untick "Mark as AI-Generated" and save.', 'eu-ai-act-ready' ),
+			absint( round( (float) $confidence * 100 ) )
+		);
 	}
 
 	/**
@@ -386,7 +437,7 @@ class EUAIACTREADY_Media_Transparency {
 			'raw_exif_Model'              => __( 'AI in model field', 'eu-ai-act-ready' ),
 
 			// Provenance indicators.
-			'c2pa_ai_claim'               => __( 'C2PA AI verification', 'eu-ai-act-ready' ),
+			'c2pa_ai_claim'               => __( 'Embedded AI metadata', 'eu-ai-act-ready' ),
 			'iptc_ai_source'              => __( 'IPTC AI source tag', 'eu-ai-act-ready' ),
 			'c2pa_sidecar_ai'             => __( 'C2PA sidecar AI claim', 'eu-ai-act-ready' ),
 
@@ -399,6 +450,8 @@ class EUAIACTREADY_Media_Transparency {
 
 			// Manual.
 			'manual'                      => __( 'Manually marked', 'eu-ai-act-ready' ),
+			'auto'                        => __( 'Auto-detected', 'eu-ai-act-ready' ),
+			'sync'                        => __( 'Synchronized Record', 'eu-ai-act-ready' ),
 		);
 
 		return isset( $labels[ $indicator_code ] ) ? $labels[ $indicator_code ] : ucwords( str_replace( '_', ' ', $indicator_code ) );
@@ -569,7 +622,74 @@ class EUAIACTREADY_Media_Transparency {
 		$html .= '</button>';
 		$html .= '<div id="' . esc_attr( $message_id ) . '" class="euaiactready-recheck-message"></div>';
 
+		// Rendered from saved data because the page reloads right after a re-check.
+		$last_scan = json_decode( (string) get_post_meta( $attachment_id, '_euaiactready_ai_detection_source', true ), true );
+		if ( ! empty( $last_scan['manual_mark_kept'] ) && $this->euaiactready_is_manually_marked( $attachment_id ) ) {
+			$html .= '<div class="notice notice-info inline euaiactready-kept-mark"><p>' . esc_html( $this->euaiactready_get_kept_mark_message( $last_scan['confidence'] ) ) . '</p></div>';
+		}
+
 		return $html;
+	}
+
+	/**
+	 * File to read embedded metadata from.
+	 *
+	 * @param int    $attachment_id Attachment ID.
+	 * @param string $attached_file Path of the attached file.
+	 * @return string
+	 */
+	private function euaiactready_get_exif_source_path( $attachment_id, $attached_file ) {
+		$original_file = wp_get_original_image_path( $attachment_id );
+
+		return $original_file && file_exists( $original_file ) ? $original_file : $attached_file;
+	}
+
+	/**
+	 * Read the XMP packet embedded in an image file of any format.
+	 *
+	 * @param string $path File path.
+	 * @return string The packet, or an empty string when there is no complete one up to 2 MB.
+	 */
+	private function euaiactready_read_xmp_packet( $path ) {
+		$open_tag  = '<x:xmpmeta';
+		$close_tag = '</x:xmpmeta>';
+		$handle    = is_readable( $path ) ? fopen( $path, 'rb' ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streams a local upload to avoid loading it whole.
+
+		if ( ! $handle ) {
+			return '';
+		}
+
+		$buffer = '';
+		$packet = '';
+		$found  = false;
+
+		while ( ! feof( $handle ) && strlen( $buffer ) <= 2 * 1024 * 1024 ) {
+			$buffer .= (string) fread( $handle, 65536 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+
+			if ( ! $found ) {
+				$start = strpos( $buffer, $open_tag );
+
+				if ( false === $start ) {
+					// Keep enough of the tail to match a tag split across two reads.
+					$buffer = substr( $buffer, 1 - strlen( $open_tag ) );
+					continue;
+				}
+
+				$buffer = substr( $buffer, $start );
+				$found  = true;
+			}
+
+			$end = strpos( $buffer, $close_tag );
+
+			if ( false !== $end ) {
+				$packet = substr( $buffer, 0, $end + strlen( $close_tag ) );
+				break;
+			}
+		}
+
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+		return strlen( $packet ) <= 2 * 1024 * 1024 ? $packet : '';
 	}
 
 	/**
@@ -746,8 +866,9 @@ class EUAIACTREADY_Media_Transparency {
 		}
 
 		$file_path = get_attached_file( $attachment_id );
-		if ( $file_path && file_exists( $file_path ) && function_exists( 'exif_read_data' ) ) {
-			$raw_exif = @exif_read_data( $file_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Suppress EXIF warnings for legacy image metadata.
+		$exif_path = $this->euaiactready_get_exif_source_path( $attachment_id, $file_path );
+		if ( $exif_path && file_exists( $exif_path ) && function_exists( 'exif_read_data' ) ) {
+			$raw_exif = @exif_read_data( $exif_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Suppress EXIF warnings for legacy image metadata.
 			if ( $raw_exif ) {
 				$exif_fields_to_scan = array( 'Software', 'ProcessingSoftware', 'Creator', 'Artist', 'Copyright', 'ImageDescription', 'UserComment', 'Make', 'Model' );
 
@@ -768,18 +889,6 @@ class EUAIACTREADY_Media_Transparency {
 					}
 				}
 
-				if ( isset( $raw_exif['XMP'] ) ) {
-					$xmp_data = $raw_exif['XMP'];
-
-					if ( false !== stripos( $xmp_data, 'c2pa' ) || false !== stripos( $xmp_data, 'contentauthenticity' ) || false !== stripos( $xmp_data, 'DigitalSourceType' ) ) {
-						if ( false !== stripos( $xmp_data, 'trainedAlgorithmicMedia' ) || false !== stripos( $xmp_data, 'compositeWithTrainedAlgorithmicMedia' ) || false !== stripos( $xmp_data, 'algorithmicMedia' ) ) {
-							$confidence        += 0.9;
-							$detected_methods[] = 'c2pa_ai_claim';
-							$ai_tool            = 'c2pa_verified_ai';
-						}
-					}
-				}
-
 				if ( isset( $raw_exif['DigitalSourceType'] ) ) {
 					$source_type = $raw_exif['DigitalSourceType'];
 
@@ -788,6 +897,18 @@ class EUAIACTREADY_Media_Transparency {
 						$detected_methods[] = 'iptc_ai_source';
 						$ai_tool            = 'iptc_verified_ai';
 					}
+				}
+			}
+		}
+
+		if ( $exif_path && file_exists( $exif_path ) ) {
+			$xmp_data = $this->euaiactready_read_xmp_packet( $exif_path );
+
+			if ( false !== stripos( $xmp_data, 'c2pa' ) || false !== stripos( $xmp_data, 'contentauthenticity' ) || false !== stripos( $xmp_data, 'DigitalSourceType' ) ) {
+				if ( false !== stripos( $xmp_data, 'trainedAlgorithmicMedia' ) || false !== stripos( $xmp_data, 'compositeWithTrainedAlgorithmicMedia' ) || false !== stripos( $xmp_data, 'algorithmicMedia' ) ) {
+					$confidence        += 0.9;
+					$detected_methods[] = 'c2pa_ai_claim';
+					$ai_tool            = 'c2pa_verified_ai';
 				}
 			}
 		}
@@ -808,7 +929,11 @@ class EUAIACTREADY_Media_Transparency {
 		}
 
 		if ( $file_path && file_exists( $file_path ) ) {
-			$image_size = getimagesize( $file_path );
+			$image_size = @getimagesize( $file_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Damaged uploads raise read notices; a failed read is handled below.
+			// Damaged files can report a zero width or height.
+			if ( $image_size && ( $image_size[0] <= 0 || $image_size[1] <= 0 ) ) {
+				$image_size = false;
+			}
 			if ( $image_size ) {
 				$width  = (int) $image_size[0];
 				$height = (int) $image_size[1];
@@ -882,12 +1007,7 @@ class EUAIACTREADY_Media_Transparency {
 		$default_ai_source     = __( 'AI Detection', 'eu-ai-act-ready' );
 		$default_non_ai_source = __( 'No AI detected', 'eu-ai-act-ready' );
 
-		$special_sources = array(
-			'ai_software'              => __( 'AI Software', 'eu-ai-act-ready' ),
-			'c2pa_verified_ai'         => __( 'C2PA Verified AI', 'eu-ai-act-ready' ),
-			'iptc_verified_ai'         => __( 'IPTC Verified AI', 'eu-ai-act-ready' ),
-			'c2pa_sidecar_verified_ai' => __( 'C2PA Sidecar Verified AI', 'eu-ai-act-ready' ),
-		);
+		$special_sources = $this->euaiactready_get_special_source_labels();
 
 		$ai_source_label = '';
 		if ( $ai_tool ) {
@@ -906,27 +1026,7 @@ class EUAIACTREADY_Media_Transparency {
 			'attachment_id' => $attachment_id,
 		);
 
-		if ( $confidence >= $threshold ) {
-			update_post_meta( $attachment_id, '_euaiactready_ai_generated', '1' );
-			update_post_meta( $attachment_id, '_euaiactready_ai_marked_method', 'auto' );
-
-			$detection_info = array(
-				'confidence' => $confidence,
-				'indicators' => $detected_methods,
-				'source'     => $ai_source_label ? $ai_source_label : $default_ai_source,
-			);
-			update_post_meta( $attachment_id, '_euaiactready_ai_detection_source', wp_json_encode( $detection_info ) );
-		} else {
-			update_post_meta( $attachment_id, '_euaiactready_ai_generated', '0' );
-			update_post_meta( $attachment_id, '_euaiactready_ai_marked_method', 'none' );
-
-			$detection_info = array(
-				'confidence' => $confidence,
-				'indicators' => $detected_methods,
-				'source'     => $ai_source_label ? $ai_source_label : $default_non_ai_source,
-			);
-			update_post_meta( $attachment_id, '_euaiactready_ai_detection_source', wp_json_encode( $detection_info ) );
-		}
+		$this->euaiactready_update_ai_meta_from_detection( $attachment_id, $detection_result, $threshold );
 
 		EUAIACTREADY_Data_Store::log_media_scan( $attachment_id, $detection_result, $trigger );
 
@@ -1679,15 +1779,6 @@ class EUAIACTREADY_Media_Transparency {
 
 		$is_ai = $this->euaiactready_update_ai_meta_from_detection( $attachment_id, $detection, $threshold );
 
-		if ( ! $is_ai ) {
-			$current_flag  = get_post_meta( $attachment_id, '_euaiactready_ai_generated', true );
-			$marked_method = get_post_meta( $attachment_id, '_euaiactready_ai_marked_method', true );
-
-			if ( '1' !== $current_flag || 'manual' !== $marked_method ) {
-				update_post_meta( $attachment_id, '_euaiactready_ai_generated', '0' );
-			}
-		}
-
 		$message = $is_ai
 			? sprintf(
 				/* translators: %s: Confidence percentage. */
@@ -1699,6 +1790,10 @@ class EUAIACTREADY_Media_Transparency {
 				esc_html__( 'Detection complete! Confidence is %s%%, below threshold.', 'eu-ai-act-ready' ),
 				esc_html( $confidence_percent )
 			);
+
+		if ( ! $is_ai && $this->euaiactready_is_manually_marked( $attachment_id ) ) {
+			$message = esc_html( $this->euaiactready_get_kept_mark_message( $confidence ) );
+		}
 
 		wp_send_json_success(
 			array(
@@ -1773,7 +1868,7 @@ class EUAIACTREADY_Media_Transparency {
 			if ( $detection_info && isset( $detection_info['confidence'] ) ) {
 				$confidence  = (float) $detection_info['confidence'];
 				$methods     = isset( $detection_info['indicators'] ) && is_array( $detection_info['indicators'] ) ? $detection_info['indicators'] : array();
-				$source_text = isset( $detection_info['source'] ) ? wp_strip_all_tags( $detection_info['source'] ) : __( 'AI Detection', 'eu-ai-act-ready' );
+				$source_text = isset( $detection_info['source'] ) ? wp_strip_all_tags( $this->euaiactready_normalize_source_label( $detection_info['source'] ) ) : __( 'AI Detection', 'eu-ai-act-ready' );
 			}
 		}
 
@@ -1975,6 +2070,7 @@ class EUAIACTREADY_Media_Transparency {
 				'data-*' => true,
 				'aria-*' => true,
 			),
+			'p'      => array(),
 		);
 	}
 }

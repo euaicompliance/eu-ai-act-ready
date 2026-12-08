@@ -111,25 +111,113 @@ class EUAIACTREADY_Admin {
 				'pluginSlug'          => $this->plugin_slug,
 				'dashboardUrl'        => admin_url( 'admin.php?page=' . $this->plugin_slug ),
 				'bulkScanBufferCount' => $euaiactready_buffer_count,
-				'i18n'                => array(
-					'confirmUnmark'     => __( 'Are you sure you want to unmark this content as AI-generated?', 'eu-ai-act-ready' ),
-					'unmarking'         => __( 'Unmarking...', 'eu-ai-act-ready' ),
-					'unmark'            => __( 'Unmark', 'eu-ai-act-ready' ),
-					'unmarkFailed'      => __( 'Failed to unmark content.', 'eu-ai-act-ready' ),
-					'errorOccurred'     => __( 'An error occurred. Please try again.', 'eu-ai-act-ready' ),
-					'scanResumeTitle'   => __( 'Scan Interrupted', 'eu-ai-act-ready' ),
-					'scanResumeBody'    => __( 'We found a partially completed media scan. What would you like to do?', 'eu-ai-act-ready' ),
-					'scanResumeSave'    => __( 'Save Results', 'eu-ai-act-ready' ),
-					'scanResumeRestart' => __( 'Start New Scan', 'eu-ai-act-ready' ),
-					'scanResumeDismiss' => __( 'Do Nothing', 'eu-ai-act-ready' ),
-					'scanSaving'        => __( 'Saving results...', 'eu-ai-act-ready' ),
-					'scanDiscarding'    => __( 'Discarding results...', 'eu-ai-act-ready' ),
-					'scanSaved'         => __( 'Saved scan results.', 'eu-ai-act-ready' ),
-					'scanCleared'       => __( 'Previous scan results cleared.', 'eu-ai-act-ready' ),
-				),
+				'i18n'                => $this->euaiactready_get_script_strings(),
 			)
 		);
 	}
+
+	/**
+	 * Text shown by the admin script.
+	 *
+	 * @return array
+	 */
+	private function euaiactready_get_script_strings() {
+		return array(
+			'confirmUnmark'       => __( 'Are you sure you want to unmark this content as AI-generated?', 'eu-ai-act-ready' ),
+			'unmarking'           => __( 'Unmarking...', 'eu-ai-act-ready' ),
+			'unmark'              => __( 'Unmark', 'eu-ai-act-ready' ),
+			'unmarkFailed'        => __( 'Failed to unmark content.', 'eu-ai-act-ready' ),
+			'errorOccurred'       => __( 'An error occurred. Please try again.', 'eu-ai-act-ready' ),
+			'scanResumeTitle'     => __( 'Scan Interrupted', 'eu-ai-act-ready' ),
+			'scanResumeBody'      => __( 'We found a partially completed media scan. What would you like to do?', 'eu-ai-act-ready' ),
+			'scanResumeSave'      => __( 'Save Results', 'eu-ai-act-ready' ),
+			'scanResumeRestart'   => __( 'Start New Scan', 'eu-ai-act-ready' ),
+			'scanResumeDismiss'   => __( 'Do Nothing', 'eu-ai-act-ready' ),
+			'scanSaving'          => __( 'Saving results...', 'eu-ai-act-ready' ),
+			'scanDiscarding'      => __( 'Discarding results...', 'eu-ai-act-ready' ),
+			'scanSaved'           => __( 'Saved scan results.', 'eu-ai-act-ready' ),
+			'scanCleared'         => __( 'Previous scan results cleared.', 'eu-ai-act-ready' ),
+
+			'aiDisclosure'        => __( 'AI Disclosure', 'eu-ai-act-ready' ),
+			'contentNotice'       => __( 'This content includes AI-generated text.', 'eu-ai-act-ready' ),
+			'chatbotNotice'       => __( 'This chat uses AI assistance.', 'eu-ai-act-ready' ),
+
+			'updatingLastScan'    => __( 'Updating information from last scan...', 'eu-ai-act-ready' ),
+			'updateSucceeded'     => __( 'Information updated successfully!', 'eu-ai-act-ready' ),
+			'updateFailed'        => __( 'Error updating information.', 'eu-ai-act-ready' ),
+			'scanning'            => __( 'Scanning...', 'eu-ai-act-ready' ),
+			'liveScanning'        => __( 'SCANNING', 'eu-ai-act-ready' ),
+			'liveComplete'        => __( 'COMPLETE', 'eu-ai-act-ready' ),
+			'scanStarting'        => __( 'Starting scan...', 'eu-ai-act-ready' ),
+			'scanInitiating'      => __( 'Initiating scan...', 'eu-ai-act-ready' ),
+			/* translators: 1: Batch number, 2: Number of AI images found in it. */
+			'chunkFound'          => __( 'Chunk %1$d: AI images found: %2$d', 'eu-ai-act-ready' ),
+			/* translators: %d: Batch number. */
+			'chunkNone'           => __( 'Chunk %d: No AI images found', 'eu-ai-act-ready' ),
+			'unknownError'        => __( 'Unknown error', 'eu-ai-act-ready' ),
+			'networkError'        => __( 'Network error', 'eu-ai-act-ready' ),
+			/* translators: %s: Error details. */
+			'networkErrorDetails' => __( 'Network error: %s', 'eu-ai-act-ready' ),
+			/* translators: %s: Error details. */
+			'errorDetails'        => __( 'Error: %s', 'eu-ai-act-ready' ),
+			'scanComplete'        => __( 'Scan complete!', 'eu-ai-act-ready' ),
+			'scanAgain'           => __( 'Scan Again', 'eu-ai-act-ready' ),
+			'scanNow'             => __( 'Scan Now', 'eu-ai-act-ready' ),
+			/* translators: 1: Number of images scanned, 2: Number of AI images found. */
+			'scanSummary'         => __( 'Scan complete. Images scanned: %1$d. AI images found: %2$d.', 'eu-ai-act-ready' ),
+			/* translators: 1: Items processed, 2: Total items, 3: Percentage. */
+			'scanProgress'        => __( 'Processing... %1$d/%2$d items (%3$d%%)', 'eu-ai-act-ready' ),
+			'refreshPage'         => __( 'Refresh Page', 'eu-ai-act-ready' ),
+			/* translators: %d: Number of AI images found. */
+			'resultsFound'        => __( 'AI images found: %d', 'eu-ai-act-ready' ),
+			'resultsFoundHint'    => __( 'Refresh to see updated results.', 'eu-ai-act-ready' ),
+			'resultsNone'         => __( 'No AI images detected.', 'eu-ai-act-ready' ),
+			'resultsNoneHint'     => __( 'Your media library appears to be AI-free!', 'eu-ai-act-ready' ),
+
+			'tableSearchContent'  => __( 'Search content:', 'eu-ai-act-ready' ),
+			'tableSearchImages'   => __( 'Search images:', 'eu-ai-act-ready' ),
+			/* translators: _MENU_ is replaced with a number selector. Keep it as it is. */
+			'tableLengthMenu'     => __( 'Show _MENU_ items per page', 'eu-ai-act-ready' ),
+			/* translators: Keep _START_, _END_ and _TOTAL_ as they are. */
+			'tableInfoContent'    => __( 'Showing _START_ to _END_ of _TOTAL_ AI content items', 'eu-ai-act-ready' ),
+			/* translators: Keep _START_, _END_ and _TOTAL_ as they are. */
+			'tableInfoImages'     => __( 'Showing _START_ to _END_ of _TOTAL_ AI images', 'eu-ai-act-ready' ),
+			'tableEmptyContent'   => __( 'No AI content items found', 'eu-ai-act-ready' ),
+			'tableEmptyImages'    => __( 'No AI images found', 'eu-ai-act-ready' ),
+			/* translators: Keep _MAX_ as it is. */
+			'tableFilteredItems'  => __( '(filtered from _MAX_ total items)', 'eu-ai-act-ready' ),
+			/* translators: Keep _MAX_ as it is. */
+			'tableFilteredImages' => __( '(filtered from _MAX_ total images)', 'eu-ai-act-ready' ),
+			'tableNoMatchContent' => __( 'No matching content found', 'eu-ai-act-ready' ),
+			'tableNoMatchImages'  => __( 'No matching images found', 'eu-ai-act-ready' ),
+			'tableFirst'          => __( 'First', 'eu-ai-act-ready' ),
+			'tableLast'           => __( 'Last', 'eu-ai-act-ready' ),
+			'tableNext'           => __( 'Next', 'eu-ai-act-ready' ),
+			'tablePrevious'       => __( 'Previous', 'eu-ai-act-ready' ),
+			'tableSort'           => __( ': Activate to sort', 'eu-ai-act-ready' ),
+			'tableSortReverse'    => __( ': Activate to invert sorting', 'eu-ai-act-ready' ),
+			'tableSortRemove'     => __( ': Activate to remove sorting', 'eu-ai-act-ready' ),
+
+			'toggleFailed'        => __( 'Failed to update AI status.', 'eu-ai-act-ready' ),
+			'confirmUnmarkImage'  => __( 'Are you sure you want to unmark this image as AI-generated?', 'eu-ai-act-ready' ),
+			'unmarkImageFailed'   => __( 'Failed to unmark image.', 'eu-ai-act-ready' ),
+			'unmarkAsAi'          => __( 'Unmark as AI', 'eu-ai-act-ready' ),
+			'confirmMarkImage'    => __( 'Are you sure you want to mark this image as AI-generated?', 'eu-ai-act-ready' ),
+			'markImageFailed'     => __( 'Failed to mark image as AI.', 'eu-ai-act-ready' ),
+			'confirmRestore'      => __( 'Are you sure you want to include this image in future AI scans?', 'eu-ai-act-ready' ),
+			'restoring'           => __( 'Restoring...', 'eu-ai-act-ready' ),
+			'genericError'        => __( 'Error occurred', 'eu-ai-act-ready' ),
+			'includeInScan'       => __( 'Include in next Scan', 'eu-ai-act-ready' ),
+			'selectAction'        => __( 'Please select an action.', 'eu-ai-act-ready' ),
+			'selectItems'         => __( 'Please select items to apply action.', 'eu-ai-act-ready' ),
+			/* translators: 1: Name of the bulk action, 2: Number of selected items. */
+			'confirmBulk'         => __( 'Apply "%1$s" to the selected items (%2$d)?', 'eu-ai-act-ready' ),
+			'applying'            => __( 'Applying...', 'eu-ai-act-ready' ),
+			'actionFailed'        => __( 'Action failed', 'eu-ai-act-ready' ),
+			'apply'               => __( 'Apply', 'eu-ai-act-ready' ),
+		);
+	}
+
 	/**
 	 * Add menu item to WordPress admin.
 	 */

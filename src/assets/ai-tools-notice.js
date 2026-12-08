@@ -51,9 +51,9 @@
 		var trigger = document.createElement( 'button' );
 		trigger.className = 'euaiactready-modal-trigger';
 		trigger.setAttribute( 'aria-haspopup', 'dialog' );
-		trigger.textContent = euaiactreadyAiToolsConfig.i18n
-			? euaiactreadyAiToolsConfig.i18n.openModal
-			: 'AI Tools disclosure';
+		// Pages cached before 2.2.6 carry no strings.
+		const labels = config.i18n || {};
+		trigger.textContent = labels.openModal || 'AI Tools disclosure';
 
 		var overlay = document.createElement( 'div' );
 		overlay.className = 'euaiactready-modal-overlay';
@@ -67,7 +67,7 @@
 
 		var closeBtn = document.createElement( 'button' );
 		closeBtn.className = 'euaiactready-modal-close';
-		closeBtn.setAttribute( 'aria-label', 'Close' );
+		closeBtn.setAttribute( 'aria-label', labels.close || 'Close' );
 		closeBtn.innerHTML = '&times;';
 
 		inner.prepend( closeBtn );

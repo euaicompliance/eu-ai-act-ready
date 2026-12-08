@@ -246,10 +246,11 @@ $euaiactready_ai_tools_notice_enabled = (bool) get_option( Euaiactready_AI_Tools
 		</tr>
 	</thead>
 	<tbody>
+		<?php $euaiactready_category_labels = Euaiactready_AI_Tools::euaiactready_get_category_labels(); ?>
 		<?php foreach ( $euaiactready_detected_tools as $euaiactready_tool ) : ?>
 		<tr>
 			<td><?php echo esc_html( $euaiactready_tool['name'] ?? '' ); ?></td>
-			<td><span class="badge badge-<?php echo esc_attr( $euaiactready_tool['category'] ?? 'other' ); ?>"><?php echo esc_html( $euaiactready_tool['category'] ?? '' ); ?></span></td>
+			<td><span class="badge badge-<?php echo esc_attr( $euaiactready_tool['category'] ?? 'other' ); ?>"><?php echo esc_html( $euaiactready_category_labels[ $euaiactready_tool['category'] ?? '' ] ?? ( $euaiactready_tool['category'] ?? '' ) ); ?></span></td>
 			<td><?php echo esc_html( $euaiactready_tool['eu_ai_act_article'] ?? ( $euaiactready_tool['article'] ?? '' ) ); ?></td>
 		</tr>
 		<?php endforeach; ?>
