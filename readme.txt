@@ -4,7 +4,7 @@ Tags: eu ai act, article 50, ai transparency, ai compliance, ai disclosure
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,6 +165,9 @@ All plugin settings and AI content markers remain stored in the database. Reacti
 
 
 == Changelog ==
+
+= 2.2.7 =
+* Fixed: The "All AI Status" filter in the post list now actually filters the list, instead of showing every post. (props @archandha)
 
 = 2.2.6 =
 * Fixed: If you marked an image as AI yourself, re-checking it no longer removes your mark.
