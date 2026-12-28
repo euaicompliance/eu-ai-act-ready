@@ -331,9 +331,11 @@ class EUAIACTREADY_Post_Meta_Box {
 		global $typenow;
 
 		if ( in_array( $typenow, self::euaiactready_get_all_enabled_post_types(), true ) ) {
-			$selected    = isset( $_GET['euaiactready_ai_content_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['euaiactready_ai_content_filter'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin filter.
-			$nonce_field = wp_nonce_field( 'euaiactready_content_filter', 'euaiactready_content_filter_nonce', true, false );
-			echo wp_kses_post( $nonce_field );
+			$selected = isset( $_GET['euaiactready_ai_content_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['euaiactready_ai_content_filter'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin filter.
+			// Echoed by wp_nonce_field() itself: wp_kses_post() strips <input>, and the
+			// filter would never receive its nonce. No referer field - the list table
+			// form already carries one from its bulk-actions nonce.
+			wp_nonce_field( 'euaiactready_content_filter', 'euaiactready_content_filter_nonce', false );
 
 			$levels = self::euaiactready_get_disclosure_levels();
 			?>
